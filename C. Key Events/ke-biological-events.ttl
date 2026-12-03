@@ -1,0 +1,41 @@
+@prefix aopcat: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/> .
+@prefix aopq: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix param: <https://w3id.org/snorql/param#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix snorql: <https://w3id.org/snorql/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aopq:AOPQ054 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ054" ;
+    rdfs:label "Biological events of a Key Event"@en ;
+    rdfs:comment "Lists the biological events (components) of one Key Event, one row per event, with its process (mostly GO, also MP, MeSH, HP and others), the object it acts on (a protein, chemical, cell type or anatomical part, from PR, ChEBI, CL, UBERON, MeSH and others) and the action, a word such as increased or decreased. A Key Event can have several events, and only this per-event view keeps each process with its own object and action; the flat properties on the Key Event mix them. Event IRIs are hash IRIs on the Key Event, e.g. https://identifiers.org/aop.events/1901#bioevent_0 (relative IRIs before the 2026-12-05 release)."@en ;
+    schema:version "1.0.0" ;
+    dcterms:created "2026-12-03"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
+    dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    dcterms:subject aopcat:KeyEvents ;
+    schema:keywords "biological event", "key event component", "process", "object", "action", "GO" ;
+    schema:educationalLevel "beginner" ;
+    schema:target <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
+    snorql:expect [ snorql:minResults 1 ] ;
+    sh:parameter [ a sh:Parameter ; sh:path param:ke_id ;
+        snorql:variable "ke" ;
+        sh:name "Key Event" ; sh:order 1 ;
+        sh:defaultValue "1901" ;
+        sh:nodeKind sh:IRI ; snorql:valueTemplate "https://identifiers.org/aop.events/{value}" ;
+        snorql:autocomplete "keyEvent" ] ;
+    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?bioEvent ?process ?processName ?object ?objectName ?action
+WHERE {
+  VALUES ?ke { <https://identifiers.org/aop.events/1901> }
+  ?ke aopo:hasBiologicalEvent ?bioEvent .
+  OPTIONAL { ?bioEvent aopo:hasProcess ?process . OPTIONAL { ?process dc:title ?processName } }
+  OPTIONAL { ?bioEvent aopo:hasObject ?object . OPTIONAL { ?object dc:title ?objectName } }
+  OPTIONAL { ?bioEvent aopo:hasAction ?action }
+}
+ORDER BY ?bioEvent""" .
