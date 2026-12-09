@@ -14,8 +14,8 @@
 aopq:AOPQ006 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ006" ;
     rdfs:label "Count predicates using AOP ontology"@en ;
-    rdfs:comment "Returns the number of RDF predicates that reference the AOP ontology namespace."@en ;
-    schema:version "1.0.0" ;
+    rdfs:comment "Returns the number of RDF predicates that are terms in the AOP ontology namespace. The filter tests the IRI with STRSTARTS rather than regex: regex() on an IRI-valued variable is an error in SPARQL, which only Virtuoso tolerates by coercing the IRI to a string, so the earlier form returned 0 on every other engine."@en ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -28,5 +28,5 @@ aopq:AOPQ006 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     sh:select """SELECT (COUNT(?p) AS ?Predicates)
 WHERE {
   ?s ?p ?o .
-  FILTER regex(?p, "http://aopkb.org/aop_ontology#")
+  FILTER(STRSTARTS(STR(?p), "http://aopkb.org/aop_ontology#"))
 }""" .
