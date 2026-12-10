@@ -1,0 +1,40 @@
+@prefix aopcat: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/> .
+@prefix aopq: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix param: <https://w3id.org/snorql/param#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix snorql: <https://w3id.org/snorql/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aopq:AOPQ052 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ052" ;
+    rdfs:label "KERs rated differently in different AOPs"@en ;
+    rdfs:comment "Finds Key Event Relationships whose weight-of-evidence call differs between the AOPs that use them, with the number of AOPs and the distinct calls for weight of evidence, quantitative understanding and adjacency. Useful for curation and for anyone who would otherwise read one call as the KER's own. AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one aopo:KeyEventRelationshipAssessment node per AOP-KER pair (written since the 2026-12-05 release)."@en ;
+    schema:version "1.0.0" ;
+    dcterms:created "2026-12-03"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
+    dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    dcterms:subject aopcat:KERs ;
+    schema:keywords "weight of evidence", "quantitative understanding", "adjacency", "curation", "consistency" ;
+    schema:educationalLevel "intermediate" ;
+    schema:target <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
+    snorql:expect [ snorql:minResults 1 ] ;
+    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?KER (COUNT(DISTINCT ?aop) AS ?aops)
+  (GROUP_CONCAT(DISTINCT ?evidence; separator=" | ") AS ?evidenceCalls)
+  (GROUP_CONCAT(DISTINCT ?quantitativeUnderstanding; separator=" | ") AS ?quantitativeUnderstandingCalls)
+  (GROUP_CONCAT(DISTINCT ?adjacency; separator=" | ") AS ?adjacencyCalls)
+WHERE {
+  ?assessment aopo:assesses_key_event_relationship ?KER ;
+              dcterms:isPartOf ?aop ;
+              aopo:has_evidence ?evidence .
+  OPTIONAL { ?assessment aopo:has_quantitative_understanding_level ?quantitativeUnderstanding }
+  OPTIONAL { ?assessment aopo:has_adjacency ?adjacency }
+}
+GROUP BY ?KER
+HAVING (COUNT(DISTINCT ?evidence) > 1)
+ORDER BY DESC(?aops) ?KER""" .
