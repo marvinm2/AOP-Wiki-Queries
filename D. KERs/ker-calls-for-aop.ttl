@@ -1,0 +1,44 @@
+@prefix aopcat: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/> .
+@prefix aopq: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix param: <https://w3id.org/snorql/param#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix snorql: <https://w3id.org/snorql/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aopq:AOPQ050 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ050" ;
+    rdfs:label "Evidence calls for the KERs of an AOP"@en ;
+    rdfs:comment "Lists the Key Event Relationships of one AOP with the calls the AOP's authors gave each of them in this AOP: weight of evidence and quantitative understanding (High, Moderate, Low, Not Specified) and adjacency (adjacent or non-adjacent). AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one aopo:KeyEventRelationshipAssessment node per AOP-KER pair (written since the 2026-12-05 release)."@en ;
+    schema:version "1.0.0" ;
+    dcterms:created "2026-12-03"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
+    dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    dcterms:subject aopcat:KERs ;
+    schema:keywords "weight of evidence", "quantitative understanding", "adjacency", "key event relationship" ;
+    schema:educationalLevel "beginner" ;
+    schema:target <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
+    snorql:expect [ snorql:minResults 1 ] ;
+    sh:parameter [ a sh:Parameter ; sh:path param:aop_id ;
+        snorql:variable "aop" ;
+        sh:name "AOP" ; sh:order 1 ;
+        sh:defaultValue "12" ;
+        sh:nodeKind sh:IRI ; snorql:valueTemplate "https://identifiers.org/aop/{value}" ;
+        snorql:autocomplete "aop" ] ;
+    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?KER ?upstreamTitle ?downstreamTitle ?evidence ?quantitativeUnderstanding ?adjacency
+WHERE {
+  VALUES ?aop { <https://identifiers.org/aop/12> }
+  ?aop aopo:has_key_event_relationship_assessment ?assessment .
+  ?assessment aopo:assesses_key_event_relationship ?KER .
+  ?KER aopo:has_upstream_key_event/dc:title ?upstreamTitle ;
+       aopo:has_downstream_key_event/dc:title ?downstreamTitle .
+  OPTIONAL { ?assessment aopo:has_evidence ?evidence }
+  OPTIONAL { ?assessment aopo:has_quantitative_understanding_level ?quantitativeUnderstanding }
+  OPTIONAL { ?assessment aopo:has_adjacency ?adjacency }
+}
+ORDER BY ?KER""" .
