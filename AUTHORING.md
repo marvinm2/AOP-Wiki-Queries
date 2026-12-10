@@ -93,6 +93,12 @@ SELECT DISTINCT ?ke ?title WHERE {
 Every creator and contributor IRI needs a name in `contributors.ttl`. Add yourself there
 in the same pull request as your first example.
 
+Write AOP Ontology terms by their ID (`AOPO:0000062`), not by name
+(`AOPO:adverse_outcome_pathway`), and put the label in a comment if it helps
+(`?aop a AOPO:0000062 . # adverse outcome pathway`). The editor accepts names, but only the
+editor: the endpoint and every other tool that reads these files see a name as an IRI that does
+not exist, and a label can change in a later ontology release while the ID stays.
+
 Inside the `"""..."""` of the query, a backslash must be doubled (`\\d` for a regex `\d`),
 and `"""` cannot appear.
 
