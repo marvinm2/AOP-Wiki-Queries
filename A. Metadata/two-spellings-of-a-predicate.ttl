@@ -1,0 +1,48 @@
+@prefix aopcat: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/> .
+@prefix aopq: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix param: <https://w3id.org/snorql/param#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix snorql: <https://w3id.org/snorql/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aopq:AOPQ055 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ055" ;
+    rdfs:label "Two spellings of the same predicate: aopo: and AOPO:"@en ;
+    rdfs:comment "Counts the links from AOPs to their Key Events four times, once per way of writing the predicate, and shows which spellings the graph actually uses. AOP-Wiki RDF carries two assertion layers side by side: the 2015 vocabulary at http://aopkb.org/aop_ontology# (prefix aopo:, readable names such as has_key_event) and the AOP Ontology at http://purl.obolibrary.org/obo/AOPO_ (prefix AOPO:, seven-digit identifiers such as AOPO:0100031). The two namespaces differ only in case, and the halves are not interchangeable: aopo:0100031 and AOPO:has_key_event are valid IRIs that nothing in the graph uses, so mixing the prefix of one layer with the local name of the other returns zero rows and no error message. For this predicate the two layers carry the same links, so during the transition window a query can use either; the graph declares owl:equivalentProperty between the legacy names and their AOPO terms, and a few legacy names have no AOPO term yet. Release 2026.12.10 writes both layers for a window of about twelve weekly builds, after which the legacy aopo: spelling is to be retired and only the AOPO: identifiers remain; the end date will be given in the release notes. The count column is the check, because a spelling the graph does not use counts zero. Each AOPO term also carries its rdfs:label and its definition (obo:IAO_0000115) in this endpoint, so a seven-digit identifier can be looked up here."@en ;
+    schema:version "1.0.0" ;
+    dcterms:created "2026-12-11"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
+    dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    dcterms:subject aopcat:Metadata ;
+    schema:keywords "namespace", "prefix", "AOP ontology", "AOPO", "migration", "data model" ;
+    schema:educationalLevel "beginner" ;
+    schema:target <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
+    snorql:expect [ snorql:minResults 4 ; snorql:maxResults 4 ] ;
+    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Four ways to write "has key event". Two are in the graph; the other two take the
+# namespace of one layer and the local name of the other, and return nothing at all.
+SELECT ?spelling ?predicate ?label_in_the_graph ?key_event_links
+WHERE {
+  {
+    SELECT ?spelling ?predicate (COUNT(?ke) AS ?key_event_links)
+    WHERE {
+      VALUES (?spelling ?predicate) {
+        ("1. legacy word name, legacy namespace - works"        aopo:has_key_event)
+        ("2. AOPO number, AOPO namespace - works"               AOPO:0100031)
+        ("3. AOPO number, legacy namespace - silently empty"    aopo:0100031)
+        ("4. legacy word name, AOPO namespace - silently empty" AOPO:has_key_event)
+      }
+      OPTIONAL { ?aop ?predicate ?ke }
+    }
+    GROUP BY ?spelling ?predicate
+  }
+  OPTIONAL { ?predicate rdfs:label ?label }
+  BIND(COALESCE(?label, "no term with this IRI in the graph") AS ?label_in_the_graph)
+}
+ORDER BY ?spelling""" .

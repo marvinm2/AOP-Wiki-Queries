@@ -1,0 +1,50 @@
+@prefix aopcat: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/> .
+@prefix aopq: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix param: <https://w3id.org/snorql/param#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix snorql: <https://w3id.org/snorql/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aopq:AOPQ057 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ057" ;
+    rdfs:label "AOPs by OECD status, as an ontology term"@en ;
+    rdfs:comment "Lists the AOPs with a given OECD status, with the number of the OECD project the AOP is developed under. The status is picked as an ontology term instead of typed as text: AOPO:0100058 points at one of three individuals (WPHA/WNT endorsed, under review, under development), and each of them carries its ontology name in rdfs:label and the AOP-Wiki wording in skos:altLabel, so the query keeps working if the wording in AOP-Wiki changes. In the 2026.12.10 release 42 AOPs are endorsed, 25 are under review and 85 are under development; the remaining AOPs carry no status. AOPQ048 answers the same question from the text on nci:C25688, which is labelled OECD or SAAOP status because both AOP-Wiki status fields are mapped onto it, and there the wording has to be matched exactly. Mind the prefix: AOPO: is http://purl.obolibrary.org/obo/AOPO_, a different namespace from the aopo: (http://aopkb.org/aop_ontology#) that the older examples use, and a query mixing the two returns nothing."@en ;
+    schema:version "1.0.0" ;
+    dcterms:created "2026-12-11"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
+    dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    dcterms:subject aopcat:AOPs ;
+    schema:keywords "OECD", "endorsed", "status", "WPHA", "WNT", "OECD project", "AOPO", "value individual" ;
+    schema:educationalLevel "beginner" ;
+    schema:target <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
+    snorql:expect [ snorql:minResults 30 ] ;
+    sh:parameter [ a sh:Parameter ; sh:path param:status_id ;
+        snorql:variable "status" ;
+        sh:name "OECD status" ; sh:order 1 ;
+        sh:defaultValue "0300036" ;
+        sh:nodeKind sh:IRI ; snorql:valueTemplate "http://purl.obolibrary.org/obo/AOPO_{value}" ;
+        snorql:option [ rdf:value "0300036" ; rdfs:label "WPHA/WNT Endorsed" ; sh:order 1 ] ;
+        snorql:option [ rdf:value "0300034" ; rdfs:label "Under Review" ; sh:order 2 ] ;
+        snorql:option [ rdf:value "0300033" ; rdfs:label "Under Development" ; sh:order 3 ] ] ;
+    sh:select """PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?aop ?title ?oecdProject ?statusLabel ?statusInWiki
+WHERE {
+  VALUES ?status { <http://purl.obolibrary.org/obo/AOPO_0300036> }
+  # The status is an individual with two names: rdfs:label is the one in the
+  # ontology, skos:altLabel the wording AOP-Wiki shows.
+  ?status rdfs:label ?statusLabel ;
+          skos:altLabel ?statusInWiki .
+  ?aop a AOPO:0000062 ;
+       dc:title ?title ;
+       AOPO:0100058 ?status .
+  OPTIONAL { ?aop AOPO:0200042 ?oecdProject }
+}
+ORDER BY ?aop""" .

@@ -1,0 +1,57 @@
+@prefix aopcat: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/> .
+@prefix aopq: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix param: <https://w3id.org/snorql/param#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix snorql: <https://w3id.org/snorql/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aopq:AOPQ059 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ059" ;
+    rdfs:label "AOPs applicable to a taxon, with the confidence of that call"@en ;
+    rdfs:comment "Lists the AOPs that are said to apply to a given taxon, keeping only the calls made with a chosen level of confidence. The applicability statement node (AOPO:0000231, written since the 2026-12-05 release) carries both sides: AOPO:0100075 points at the taxon, AOPO:0100027 at the evidence level, and the statement's own rdfs:label keeps the wording used on the wiki, so the same taxon appears as human, humans or Homo sapiens. The four evidence levels are AOPO individuals; the option list matches them on skos:altLabel, which holds the AOP-Wiki wording (High, Moderate, Low, Not Specified), while rdfs:label gives the ontology name (high evidence level). Every value of AOPO:0100075 is an NCBITaxon IRI, and the same AOPs are reachable through the flat ncbitaxon:131567 link on the AOP (AOPQ044); what the statement node adds is the confidence attached to each call. Applicability entered as free text (mammals, Vertebrates, human and other cells in culture) gets a statement with an evidence level but no AOPO:0100075 link, so no taxon query reaches it. The graph has no taxonomic hierarchy either, so a query for Mammalia does not return the AOPs for human or rat. Note the namespace: the AOPO terms used here are in http://purl.obolibrary.org/obo/AOPO_, while the older aopo: prefix (http://aopkb.org/aop_ontology#) differs only in case, and a query that mixes the two returns nothing."@en ;
+    schema:version "1.0.0" ;
+    dcterms:created "2026-12-11"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
+    dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    dcterms:subject aopcat:AOPs ;
+    schema:keywords "taxon", "species", "applicability", "weight of evidence", "AOPO" ;
+    schema:educationalLevel "intermediate" ;
+    schema:target <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
+    snorql:expect [ snorql:minResults 1 ] ;
+    sh:parameter [ a sh:Parameter ; sh:path param:taxon ;
+        sh:name "NCBI Taxonomy id" ; sh:order 1 ;
+        sh:defaultValue "9606" ;
+        sh:nodeKind sh:IRI ; snorql:valueTemplate "http://purl.bioontology.org/ontology/NCBITAXON/{value}" ] ;
+    sh:parameter [ a sh:Parameter ; sh:path param:evidence ;
+        sh:name "Evidence level" ; sh:order 2 ;
+        sh:defaultValue "High" ;
+        sh:datatype xsd:string ;
+        snorql:option [ rdf:value "High" ; rdfs:label "High" ; sh:order 1 ] ;
+        snorql:option [ rdf:value "Moderate" ; rdfs:label "Moderate" ; sh:order 2 ] ;
+        snorql:option [ rdf:value "Low" ; rdfs:label "Low" ; sh:order 3 ] ;
+        snorql:option [ rdf:value "Not Specified" ; rdfs:label "Not Specified" ; sh:order 4 ] ] ;
+    sh:select """PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX ncbitaxon: <http://purl.bioontology.org/ontology/NCBITAXON/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?aop ?title ?appliesTo ?evidenceLevel
+WHERE {
+  VALUES ?taxon { ncbitaxon:9606 }
+  VALUES ?evidence { "High" }
+  ?aop a AOPO:0000062 ;
+       dc:title ?title ;
+       AOPO:0100068 ?statement .
+  ?statement AOPO:0100075 ?taxon ;
+             rdfs:label ?appliesTo ;
+             AOPO:0100027 ?level .
+  ?level skos:altLabel ?evidence ;
+         rdfs:label ?evidenceLevel .
+}
+ORDER BY ?aop
+LIMIT 1000""" .
