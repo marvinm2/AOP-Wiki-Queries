@@ -8,8 +8,8 @@
 @prefix snorql: <https://w3id.org/snorql/ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-aopq:AOPQ055 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
-    dcterms:identifier "AOPQ055" ;
+aopq:AOPQ060 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ060" ;
     rdfs:label "Two spellings of the same predicate: aopo: and AOPO:"@en ;
     rdfs:comment "Counts the links from AOPs to their Key Events four times, once per way of writing the predicate, and shows which spellings the graph actually uses. AOP-Wiki RDF carries two assertion layers side by side: the 2015 vocabulary at http://aopkb.org/aop_ontology# (prefix aopo:, readable names such as has_key_event) and the AOP Ontology at http://purl.obolibrary.org/obo/AOPO_ (prefix AOPO:, seven-digit identifiers such as AOPO:0100031). The two namespaces differ only in case, and the halves are not interchangeable: aopo:0100031 and AOPO:has_key_event are valid IRIs that nothing in the graph uses, so mixing the prefix of one layer with the local name of the other returns zero rows and no error message. For this predicate the two layers carry the same links, so during the transition window a query can use either; the graph declares owl:equivalentProperty between the legacy names and their AOPO terms, and a few legacy names have no AOPO term yet. Release 2026.12.10 writes both layers for a window of about twelve weekly builds, after which the legacy aopo: spelling is to be retired and only the AOPO: identifiers remain; the end date will be given in the release notes. The count column is the check, because a spelling the graph does not use counts zero. Each AOPO term also carries its rdfs:label and its definition (obo:IAO_0000115) in this endpoint, so a seven-digit identifier can be looked up here."@en ;
     schema:version "1.0.0" ;

@@ -7,8 +7,8 @@
 @prefix snorql: <https://w3id.org/snorql/ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-aopq:AOPQ058 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
-    dcterms:identifier "AOPQ058" ;
+aopq:AOPQ063 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ063" ;
     rdfs:label "AOPs per life stage"@en ;
     rdfs:comment "Counts how many AOPs state applicability to each life stage, grouped on the life-stage term of the AOP Ontology rather than on the text AOP-Wiki stores: twelve stages, from all life stages (79 AOPs) down to prepubertal (1). Each row shows the ontology label next to the AOP-Wiki wordings that map onto it, so the grouping can be checked in the result itself. Fetal and Foetal are two spellings of one stage, as are Adult and Adults, so grouping the plain strings of aopo:LifeStageContext gives 25 rows and splits the 27 fetal AOPs into 7 and 20. Entries typed as free text, such as Development or Birth to < 1 month, have no ontology term yet and are not counted. The count covers each AOP's own applicability statement only; the Key Events of an AOP carry life-stage statements of their own, which this query does not follow. Mind the case: AOPO: (http://purl.obolibrary.org/obo/AOPO_) is the ontology, aopo: (http://aopkb.org/aop_ontology#) is the older namespace the same data also uses, and a query that mixes the two silently returns nothing. Select ?aop and its dc:title instead of the counts to list the AOPs of one stage."@en ;
     schema:version "1.0.0" ;
