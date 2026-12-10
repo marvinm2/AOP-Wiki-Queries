@@ -12,6 +12,9 @@ authors:
   - family-names: Studen
     given-names: Andrej
     orcid: "https://orcid.org/0000-0002-1254-9530"
+  - family-names: Slenter
+    given-names: Denise
+    orcid: "https://orcid.org/0000-0001-8449-1318"
 license: GPL-3.0-only
 repository-code: "https://github.com/marvinm2/AOP-Wiki-Queries"
 url: "https://aopwiki.rdf.bigcat-bioinformatics.org/"

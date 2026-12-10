@@ -12,3 +12,7 @@
 <https://orcid.org/0000-0002-1254-9530> a schema:Person ;
     schema:name "Andrej Studen" ;
     schema:sameAs <https://github.com/astuden100> .
+
+<https://orcid.org/0000-0001-8449-1318> a schema:Person ;
+    schema:name "Denise Slenter" ;
+    schema:sameAs <https://github.com/DeniseSl22> .
