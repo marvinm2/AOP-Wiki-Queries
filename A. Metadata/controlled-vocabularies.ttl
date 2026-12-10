@@ -10,14 +10,14 @@
 aopq:AOPQ061 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ061" ;
     rdfs:label "The controlled vocabularies of AOP-Wiki and their allowed values"@en ;
-    rdfs:comment "Lists the value sets that AOP-Wiki's own fields draw on, read from the ontology rather than from the entities: one row per vocabulary, with its name, how many values it allows, how many AOP-Wiki wordings those values cover, and the pairs. In the 2026-12-10 release each allowed value is an AOPO individual with its own IRI, an ontology label (rdfs:label) and the AOP-Wiki wording (skos:altLabel), and the vocabulary class carries a definition in obo:IAO_0000115. Both labels are returned, because curators recognise High and Moderate rather than high evidence level. Requiring skos:altLabel is what picks out these nine; fields that draw on an external ontology instead, such as taxonomic applicability from NCBITaxon, cell terms from CL and organ terms from UBERON, have no fixed value list and do not appear. Life stage is the one row where the two counts differ: AOP-Wiki writes both Fetal and Foetal and both Adult and Adults, and one individual carries each pair as two skos:altLabel values, so 12 values cover 14 wordings. Those 14 wordings account for 1,432 of the 1,685 legacy aopo:LifeStageContext triples, while the remaining 253 hold free text such as During brain development or Birth to < 1 month, so grouping that predicate returns 30 strings rather than a value list. The same values are still written as plain strings elsewhere: nci:C25664 holds Cellular or Molecular directly on a Key Event, and AOPQ028 has to spell those six levels out by hand. Mind the case of the prefixes: AOPO: is http://purl.obolibrary.org/obo/AOPO_ and holds the numbered terms, the older aopo: is http://aopkb.org/aop_ontology# and holds the readable names, and a query that mixes them returns nothing."@en ;
+    rdfs:comment "Lists the value sets that AOP-Wiki's own fields draw on, read from the ontology rather than from the entities: one row per vocabulary, with its name, how many values it allows, how many AOP-Wiki wordings those values cover, and the pairs. In the 2026-12-10 release each allowed value is an AOPO individual with its own IRI, an ontology label (rdfs:label) and the AOP-Wiki wording (skos:altLabel), and the vocabulary class carries a definition in obo:IAO_0000115. Both labels are returned, because curators recognise High and Moderate rather than high evidence level. Requiring skos:altLabel is what picks out these nine; fields that draw on an external ontology instead, such as taxonomic applicability from NCBITaxon, cell terms from CL and organ terms from UBERON, have no fixed value list and do not appear. Life stage is the one row where the two counts differ: AOP-Wiki writes both Fetal and Foetal and both Adult and Adults, and one individual carries each pair as two skos:altLabel values, so 12 values cover 14 wordings. Those 14 wordings account for 1,432 of the 1,685 legacy aopo:LifeStageContext triples, while the remaining 253 hold free text such as During brain development or Birth to < 1 month, so grouping that predicate returns 30 distinct strings, counted over AOPs, Key Events and KERs together, rather than a value list. The same values are still written as plain strings elsewhere: nci:C25664 holds Cellular or Molecular directly on a Key Event, and AOPQ028 has to spell those six levels out by hand. AOPQ060 explains why AOPO: and aopo: are two different namespaces and what happens if a query mixes them."@en ;
     schema:version "1.0.0" ;
     dcterms:created "2026-12-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
     dcterms:subject aopcat:Metadata ;
     schema:keywords "controlled vocabulary", "allowed values", "AOPO", "ontology", "data model", "label" ;
-    schema:educationalLevel "beginner" ;
+    schema:educationalLevel "intermediate" ;
     schema:target <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
     snorql:expect [ snorql:minResults 9 ] ;
     sh:select """PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
@@ -34,7 +34,7 @@ WHERE {
   ?value a ?vocabularyClass ;
          rdfs:label ?ontologyLabel ;
          skos:altLabel ?wikiWording .
-  FILTER(STRSTARTS(STR(?vocabularyClass), STR(AOPO:)))
+  FILTER(STRSTARTS(STR(?vocabularyClass), "http://purl.obolibrary.org/obo/AOPO_"))
   BIND(CONCAT(?ontologyLabel, " = ", ?wikiWording) AS ?valueAndWording)
 }
 GROUP BY ?vocabularyClass ?vocabulary
