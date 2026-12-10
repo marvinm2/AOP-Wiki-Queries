@@ -1,0 +1,35 @@
+@prefix aopcat: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/> .
+@prefix aopq: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix snorql: <https://w3id.org/snorql/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aopq:AOPQ056 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ056" ;
+    rdfs:label "Text descriptions of all AOPs"@en ;
+    rdfs:comment "Returns every AOP with its title, its descriptions (dc:description, joined with a comma when an AOP has more than one) and its abstract (dcterms:abstract) where there is one. One row per AOP, for instance to collect the AOP texts for text mining or a language model."@en ;
+    schema:version "1.0.0" ;
+    dcterms:created "2026-04-16"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0001-8449-1318> ;
+    dcterms:contributor <https://orcid.org/0000-0003-2230-0840> ;
+    dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    dcterms:subject aopcat:AOPs, aopcat:DataExport ;
+    schema:keywords "AOP", "description", "abstract", "text" ;
+    schema:educationalLevel "beginner" ;
+    schema:target <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
+    snorql:expect [ snorql:minResults 1 ] ;
+    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?AOP ?AOPTitle (GROUP_CONCAT(DISTINCT ?description; SEPARATOR=", ") AS ?Description) ?abstract
+WHERE {
+  ?AOP a aopo:AdverseOutcomePathway ;
+    dc:title ?AOPTitle .
+  OPTIONAL { ?AOP dcterms:abstract ?abstract . }
+  OPTIONAL { ?AOP dc:description ?description . }
+}
+GROUP BY ?AOP ?AOPTitle ?abstract""" .
