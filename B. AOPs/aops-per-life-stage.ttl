@@ -1,0 +1,38 @@
+@prefix aopcat: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/> .
+@prefix aopq: <https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix snorql: <https://w3id.org/snorql/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aopq:AOPQ063 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "AOPQ063" ;
+    rdfs:label "AOPs per life stage"@en ;
+    rdfs:comment "Counts how many AOPs state applicability to each life stage, grouped on the life-stage term of the AOP Ontology rather than on the text AOP-Wiki stores: twelve stages, from all life stages (79 AOPs) down to prepubertal (1). Each row shows the ontology label next to the AOP-Wiki wordings that map onto it, so the grouping can be checked in the result itself. Fetal and Foetal are two spellings of one stage, as are Adult and Adults, so grouping the plain strings of aopo:LifeStageContext gives 25 distinct strings on AOPs alone and splits the 27 fetal AOPs into 7 under Fetal and 20 under Foetal. Entries typed as free text, such as Development or Birth to < 1 month, have no ontology term yet and are not counted: 253 of the 1,685 life-stage ratings in the release are text of that kind. The count covers each AOP's own applicability statement only; the Key Events of an AOP carry life-stage statements of their own, which this query does not follow. AOPQ060 explains why AOPO: and aopo: are two different namespaces and what happens if a query mixes them. Select ?aop and its dc:title instead of the counts to list the AOPs of one stage."@en ;
+    schema:version "1.0.0" ;
+    dcterms:created "2026-12-11"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
+    dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
+    dcterms:subject aopcat:AOPs ;
+    schema:keywords "life stage", "applicability", "AOP Ontology", "controlled vocabulary", "AOP" ;
+    schema:educationalLevel "intermediate" ;
+    schema:target <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
+    snorql:expect [ snorql:minResults 1 ] ;
+    sh:select """PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?lifeStage ?lifeStageLabel
+       (GROUP_CONCAT(DISTINCT STR(?wording); separator=" | ") AS ?aopWikiWording)
+       (COUNT(DISTINCT ?aop) AS ?aops)
+WHERE {
+  ?aop a AOPO:0000062 ;                 # AOPO:0000062 = adverse outcome pathway
+       AOPO:0100068 ?statement .        # AOPO:0100068 = has applicability
+  ?statement AOPO:0100077 ?lifeStage .  # AOPO:0100077 = applies to life stage
+  ?lifeStage rdfs:label ?lifeStageLabel .
+  OPTIONAL { ?lifeStage skos:altLabel ?wording }
+}
+GROUP BY ?lifeStage ?lifeStageLabel
+ORDER BY DESC(?aops) ?lifeStageLabel""" .
