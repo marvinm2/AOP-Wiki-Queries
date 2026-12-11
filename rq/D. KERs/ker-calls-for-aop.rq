@@ -1,0 +1,23 @@
+# title: Evidence calls for the KERs of an AOP
+# category: Key Event Relationships
+# description: Lists the Key Event Relationships of one AOP with the calls the AOP's authors gave each of them in this AOP: weight of evidence and quantitative understanding (High, Moderate, Low, Not Specified) and adjacency (adjacent or non-adjacent). AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one aopo:KeyEventRelationshipAssessment node per AOP-KER pair (written since the 2026-12-05 release).
+# param: aop_id|autocomplete:aop|12|AOP
+#
+# AOPQ050 version 1.0.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ050
+# Generated from D. KERs/ker-calls-for-aop.ttl in marvinm2/AOP-Wiki-Queries at a001478137f8; edit the .ttl file, not this one.
+
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?KER ?upstreamTitle ?downstreamTitle ?evidence ?quantitativeUnderstanding ?adjacency
+WHERE {
+  VALUES ?aop { <https://identifiers.org/aop/{{aop_id}}> }
+  ?aop aopo:has_key_event_relationship_assessment ?assessment .
+  ?assessment aopo:assesses_key_event_relationship ?KER .
+  ?KER aopo:has_upstream_key_event/dc:title ?upstreamTitle ;
+       aopo:has_downstream_key_event/dc:title ?downstreamTitle .
+  OPTIONAL { ?assessment aopo:has_evidence ?evidence }
+  OPTIONAL { ?assessment aopo:has_quantitative_understanding_level ?quantitativeUnderstanding }
+  OPTIONAL { ?assessment aopo:has_adjacency ?adjacency }
+}
+ORDER BY ?KER

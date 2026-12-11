@@ -1,0 +1,20 @@
+# title: Biological events of a Key Event
+# category: Key Events
+# description: Lists the biological events (components) of one Key Event, one row per event, with its process (mostly GO, also MP, MeSH, HP and others), the object it acts on (a protein, chemical, cell type or anatomical part, from PR, ChEBI, CL, UBERON, MeSH and others) and the action, a word such as increased or decreased. A Key Event can have several events, and only this per-event view keeps each process with its own object and action; the flat properties on the Key Event mix them. Event IRIs are hash IRIs on the Key Event, e.g. https://identifiers.org/aop.events/1901#bioevent_0 (relative IRIs before the 2026-12-05 release).
+# param: ke_id|autocomplete:keyEvent|1901|Key Event
+#
+# AOPQ054 version 1.0.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ054
+# Generated from C. Key Events/ke-biological-events.ttl in marvinm2/AOP-Wiki-Queries at a001478137f8; edit the .ttl file, not this one.
+
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?bioEvent ?process ?processName ?object ?objectName ?action
+WHERE {
+  VALUES ?ke { <https://identifiers.org/aop.events/{{ke_id}}> }
+  ?ke aopo:hasBiologicalEvent ?bioEvent .
+  OPTIONAL { ?bioEvent aopo:hasProcess ?process . OPTIONAL { ?process dc:title ?processName } }
+  OPTIONAL { ?bioEvent aopo:hasObject ?object . OPTIONAL { ?object dc:title ?objectName } }
+  OPTIONAL { ?bioEvent aopo:hasAction ?action }
+}
+ORDER BY ?bioEvent

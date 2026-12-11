@@ -1,0 +1,26 @@
+# title: AOPs by OECD status and OECD project
+# category: AOPs
+# description: Lists the AOPs with a given OECD status, with the number of the OECD project the AOP is developed under. The status is picked as an ontology term instead of typed as text: AOPO:0100058 points at one of three individuals (WPHA/WNT endorsed, under review, under development), and each of them carries its ontology name in rdfs:label and the AOP-Wiki wording in skos:altLabel, so the query keeps working if the wording in AOP-Wiki changes. In the 2026.12.10 release 42 AOPs are endorsed, 25 are under review and 85 are under development; the remaining AOPs carry no status. Not every AOP names a project: all 42 endorsed ones do, but it is 79 of the 85 under development and 20 of the 25 under review, so the column can be empty. AOPQ048 answers the same question from the text on nci:C25688, which is labelled OECD or SAAOP status because both AOP-Wiki status fields are mapped onto it, and there the wording has to be matched exactly. AOPQ060 explains why AOPO: and aopo: are two different namespaces and what happens if a query mixes them.
+# param: status_id|enum:0300036=WPHA/WNT Endorsed,0300034=Under Review,0300033=Under Development|0300036|OECD status
+#
+# AOPQ062 version 1.0.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ062
+# Generated from B. AOPs/aops-by-oecd-status-and-project.ttl in marvinm2/AOP-Wiki-Queries at a001478137f8; edit the .ttl file, not this one.
+
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?aop ?title ?oecdProject ?statusLabel ?statusInWiki
+WHERE {
+  VALUES ?status { <http://purl.obolibrary.org/obo/AOPO_{{status_id}}> }
+  # The status is an individual with two names: rdfs:label is the one in the
+  # ontology, skos:altLabel the wording AOP-Wiki shows.
+  ?status rdfs:label ?statusLabel ;
+          skos:altLabel ?statusInWiki .
+  ?aop a AOPO:0000062 ;
+       dc:title ?title ;
+       AOPO:0100058 ?status .
+  OPTIONAL { ?aop AOPO:0200042 ?oecdProject }
+}
+ORDER BY ?aop

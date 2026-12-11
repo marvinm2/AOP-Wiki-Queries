@@ -1,0 +1,49 @@
+{
+ "id": "AOPQ056",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ056",
+ "label": "Text descriptions of all AOPs",
+ "description": "Returns every AOP with its title, its descriptions (dc:description, joined with a comma when an AOP has more than one) and its abstract (dcterms:abstract) where there is one. One row per AOP, for instance to collect the AOP texts for text mining or a language model.",
+ "version": "1.0.0",
+ "created": "2026-04-16",
+ "modified": "2026-12-10",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0001-8449-1318",
+   "name": "Denise Slenter"
+  }
+ ],
+ "contributors": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/AOPs",
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/DataExport"
+ ],
+ "keywords": [
+  "abstract",
+  "AOP",
+  "description",
+  "text"
+ ],
+ "level": "beginner",
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX aopo: <http://aopkb.org/aop_ontology#>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\nPREFIX dcterms: <http://purl.org/dc/terms/>\n\nSELECT ?AOP ?AOPTitle (GROUP_CONCAT(DISTINCT ?description; SEPARATOR=\", \") AS ?Description) ?abstract\nWHERE {\n  ?AOP a aopo:AdverseOutcomePathway ;\n    dc:title ?AOPTitle .\n  OPTIONAL { ?AOP dcterms:abstract ?abstract . }\n  OPTIONAL { ?AOP dc:description ?description . }\n}\nGROUP BY ?AOP ?AOPTitle ?abstract",
+ "params": [],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "B. AOPs/aop-descriptions.ttl",
+ "aliases": [],
+ "commit": "e9113c5b0b763ee413f767f79cd4f207827a9b47"
+}

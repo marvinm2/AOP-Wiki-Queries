@@ -1,0 +1,23 @@
+# title: How one KER is rated in each AOP
+# category: Key Event Relationships
+# description: Lists every AOP that uses a given Key Event Relationship, with the weight of evidence, quantitative understanding and adjacency it has in that AOP. A KER shared by many AOPs is often rated differently in each. AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one aopo:KeyEventRelationshipAssessment node per AOP-KER pair (written since the 2026-12-05 release).
+# param: ker_id|string|2009|KER
+#
+# AOPQ051 version 1.0.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ051
+# Generated from D. KERs/ker-calls-across-aops.ttl in marvinm2/AOP-Wiki-Queries at a001478137f8; edit the .ttl file, not this one.
+
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?aop ?aopTitle ?evidence ?quantitativeUnderstanding ?adjacency
+WHERE {
+  VALUES ?ker { <https://identifiers.org/aop.relationships/{{ker_id}}> }
+  ?assessment aopo:assesses_key_event_relationship ?ker ;
+              dcterms:isPartOf ?aop .
+  ?aop dc:title ?aopTitle .
+  OPTIONAL { ?assessment aopo:has_evidence ?evidence }
+  OPTIONAL { ?assessment aopo:has_quantitative_understanding_level ?quantitativeUnderstanding }
+  OPTIONAL { ?assessment aopo:has_adjacency ?adjacency }
+}
+ORDER BY ?aop

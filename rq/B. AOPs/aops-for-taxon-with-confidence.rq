@@ -1,0 +1,28 @@
+# title: AOPs applicable to a taxon, with the confidence of that call
+# category: AOPs
+# description: Lists the AOPs that are said to apply to a given taxon, keeping only the calls made with a chosen level of confidence. The applicability statement node (AOPO:0000231, written since the 2026-12-05 release) carries both sides: AOPO:0100075 points at the taxon, AOPO:0100027 at the evidence level, and the statement's own rdfs:label keeps the wording used on the wiki, so the same taxon appears as human, humans or Homo sapiens. The four evidence levels are AOPO individuals and the option list picks one by its IRI, so the match does not depend on wording; rdfs:label gives the ontology name (high evidence level) and skos:altLabel the wording AOP-Wiki shows (High). Every value of AOPO:0100075 is an NCBITaxon IRI, and the same AOPs are reachable through the flat ncbitaxon:131567 link on the AOP (AOPQ044); what the statement node adds is the confidence attached to each call. Applicability entered as free text (mammals, Vertebrates, human and other cells in culture) gets a statement with an evidence level but no AOPO:0100075 link, so no taxon query reaches it. The graph has no taxonomic hierarchy either, so a query for Mammalia does not return the AOPs for human or rat. AOPQ060 explains why AOPO: and aopo: are two different namespaces and what happens if a query mixes them.
+# param: taxon|string|9606|NCBI Taxonomy id
+# param: evidence|enum:0300012=High,0300017=Moderate,0300014=Low,0300020=Not Specified|0300012|Evidence level
+#
+# AOPQ064 version 1.0.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ064
+# Generated from B. AOPs/aops-for-taxon-with-confidence.ttl in marvinm2/AOP-Wiki-Queries at a001478137f8; edit the .ttl file, not this one.
+
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX ncbitaxon: <http://purl.bioontology.org/ontology/NCBITAXON/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?aop ?title ?appliesTo ?evidenceLevel
+WHERE {
+  VALUES ?taxon { <http://purl.bioontology.org/ontology/NCBITAXON/{{taxon}}> }
+  VALUES ?level { <http://purl.obolibrary.org/obo/AOPO_{{evidence}}> }
+  ?aop a AOPO:0000062 ;
+       dc:title ?title ;
+       AOPO:0100068 ?statement .
+  ?statement AOPO:0100075 ?taxon ;
+             rdfs:label ?appliesTo ;
+             AOPO:0100027 ?level .
+  ?level rdfs:label ?evidenceLevel .
+}
+ORDER BY ?aop
+LIMIT 1000

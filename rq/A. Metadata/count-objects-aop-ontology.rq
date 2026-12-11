@@ -1,0 +1,12 @@
+# title: Count objects using AOP ontology
+# category: Metadata
+# description: Returns the number of RDF objects that are terms in the AOP ontology namespace. The filter tests the IRI with STRSTARTS rather than regex: regex() on an IRI-valued variable is an error in SPARQL, which only Virtuoso tolerates by coercing the IRI to a string, so the earlier form returned 0 on every other engine. isIRI() excludes the one literal that starts with the namespace, the sh:namespace declaration in the dataset metadata, which is a statement about the namespace rather than a use of a term in it.
+#
+# AOPQ005 version 1.1.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ005
+# Generated from A. Metadata/count-objects-aop-ontology.ttl in marvinm2/AOP-Wiki-Queries at a001478137f8; edit the .ttl file, not this one.
+
+SELECT (COUNT(?o) AS ?Objects)
+WHERE {
+  ?s ?p ?o .
+  FILTER(isIRI(?o) && STRSTARTS(STR(?o), "http://aopkb.org/aop_ontology#"))
+}

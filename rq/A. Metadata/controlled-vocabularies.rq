@@ -1,0 +1,26 @@
+# title: The controlled vocabularies of AOP-Wiki and their allowed values
+# category: Metadata
+# description: Lists the value sets that AOP-Wiki's own fields draw on, read from the ontology rather than from the entities: one row per vocabulary, with its name, how many values it allows, how many AOP-Wiki wordings those values cover, and the pairs. In the 2026-12-10 release each allowed value is an AOPO individual with its own IRI, an ontology label (rdfs:label) and the AOP-Wiki wording (skos:altLabel), and the vocabulary class carries a definition in obo:IAO_0000115. Both labels are returned, because curators recognise High and Moderate rather than high evidence level. Requiring skos:altLabel is what picks out these nine; fields that draw on an external ontology instead, such as taxonomic applicability from NCBITaxon, cell terms from CL and organ terms from UBERON, have no fixed value list and do not appear. Life stage is the one row where the two counts differ: AOP-Wiki writes both Fetal and Foetal and both Adult and Adults, and one individual carries each pair as two skos:altLabel values, so 12 values cover 14 wordings. Those 14 wordings account for 1,432 of the 1,685 legacy aopo:LifeStageContext triples, while the remaining 253 hold free text such as During brain development or Birth to < 1 month, so grouping that predicate returns 30 distinct strings, counted over AOPs, Key Events and KERs together, rather than a value list. The same values are still written as plain strings elsewhere: nci:C25664 holds Cellular or Molecular directly on a Key Event, and AOPQ028 has to spell those six levels out by hand. AOPQ060 explains why AOPO: and aopo: are two different namespaces and what happens if a query mixes them.
+#
+# AOPQ061 version 1.0.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ061
+# Generated from A. Metadata/controlled-vocabularies.ttl in marvinm2/AOP-Wiki-Queries at a001478137f8; edit the .ttl file, not this one.
+
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?vocabulary
+       (COUNT(DISTINCT ?value) AS ?numberOfValues)
+       (COUNT(DISTINCT ?wikiWording) AS ?numberOfWikiWordings)
+       (GROUP_CONCAT(DISTINCT ?valueAndWording; separator=" ; ") AS ?values)
+       ?vocabularyClass
+WHERE {
+  ?vocabularyClass rdfs:label ?vocabulary .
+  ?value a ?vocabularyClass ;
+         rdfs:label ?ontologyLabel ;
+         skos:altLabel ?wikiWording .
+  FILTER(STRSTARTS(STR(?vocabularyClass), "http://purl.obolibrary.org/obo/AOPO_"))
+  BIND(CONCAT(?ontologyLabel, " = ", ?wikiWording) AS ?valueAndWording)
+}
+GROUP BY ?vocabularyClass ?vocabulary
+ORDER BY DESC(?numberOfValues) ?vocabulary

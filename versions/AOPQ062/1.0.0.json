@@ -1,0 +1,74 @@
+{
+ "id": "AOPQ062",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ062",
+ "label": "AOPs by OECD status and OECD project",
+ "description": "Lists the AOPs with a given OECD status, with the number of the OECD project the AOP is developed under. The status is picked as an ontology term instead of typed as text: AOPO:0100058 points at one of three individuals (WPHA/WNT endorsed, under review, under development), and each of them carries its ontology name in rdfs:label and the AOP-Wiki wording in skos:altLabel, so the query keeps working if the wording in AOP-Wiki changes. In the 2026.12.10 release 42 AOPs are endorsed, 25 are under review and 85 are under development; the remaining AOPs carry no status. Not every AOP names a project: all 42 endorsed ones do, but it is 79 of the 85 under development and 20 of the 25 under review, so the column can be empty. AOPQ048 answers the same question from the text on nci:C25688, which is labelled OECD or SAAOP status because both AOP-Wiki status fields are mapped onto it, and there the wording has to be matched exactly. AOPQ060 explains why AOPO: and aopo: are two different namespaces and what happens if a query mixes them.",
+ "version": "1.0.0",
+ "created": "2026-12-11",
+ "modified": "2026-12-11",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/AOPs"
+ ],
+ "keywords": [
+  "AOPO",
+  "endorsed",
+  "OECD",
+  "OECD project",
+  "status",
+  "value individual",
+  "WNT",
+  "WPHA"
+ ],
+ "level": "beginner",
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?aop ?title ?oecdProject ?statusLabel ?statusInWiki\nWHERE {\n  VALUES ?status { <http://purl.obolibrary.org/obo/AOPO_0300036> }\n  # The status is an individual with two names: rdfs:label is the one in the\n  # ontology, skos:altLabel the wording AOP-Wiki shows.\n  ?status rdfs:label ?statusLabel ;\n          skos:altLabel ?statusInWiki .\n  ?aop a AOPO:0000062 ;\n       dc:title ?title ;\n       AOPO:0100058 ?status .\n  OPTIONAL { ?aop AOPO:0200042 ?oecdProject }\n}\nORDER BY ?aop",
+ "params": [
+  {
+   "name": "status_id",
+   "variable": "status",
+   "label": "OECD status",
+   "description": null,
+   "order": 1,
+   "kind": "iri",
+   "valueTemplate": "http://purl.obolibrary.org/obo/AOPO_{value}",
+   "default": "0300036",
+   "optional": false,
+   "autocomplete": null,
+   "options": [
+    {
+     "value": "0300036",
+     "label": "WPHA/WNT Endorsed"
+    },
+    {
+     "value": "0300034",
+     "label": "Under Review"
+    },
+    {
+     "value": "0300033",
+     "label": "Under Development"
+    }
+   ]
+  }
+ ],
+ "expect": {
+  "minResults": 30
+ },
+ "path": "B. AOPs/aops-by-oecd-status-and-project.ttl",
+ "aliases": [],
+ "commit": "a001478137f88ccc6b1d93b89788643714f7ea26"
+}

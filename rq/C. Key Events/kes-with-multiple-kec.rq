@@ -1,0 +1,19 @@
+# title: Key Events with more than one component
+# category: Key Events
+# description: Lists the Key Events that have more than one Key Event component (a biological event of process, object and action), with their title and the number of components, most components first.
+#
+# AOPQ055 version 1.0.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ055
+# Generated from C. Key Events/kes-with-multiple-kec.ttl in marvinm2/AOP-Wiki-Queries at a001478137f8; edit the .ttl file, not this one.
+
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?ke (SAMPLE(?ketitle) AS ?title) (COUNT(DISTINCT ?kec) AS ?keComponentCount)
+WHERE {
+  ?ke a aopo:KeyEvent ;
+    dc:title ?ketitle ;
+    aopo:has_biological_event ?kec .
+}
+GROUP BY ?ke
+HAVING (COUNT(DISTINCT ?kec) > 1)
+ORDER BY DESC(?keComponentCount)
