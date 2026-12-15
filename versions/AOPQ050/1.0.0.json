@@ -1,0 +1,57 @@
+{
+ "id": "AOPQ050",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ050",
+ "label": "Evidence calls for the KERs of an AOP",
+ "description": "Lists the Key Event Relationships of one AOP with the calls the AOP's authors gave each of them in this AOP: weight of evidence and quantitative understanding (High, Moderate, Low, Not Specified) and adjacency (adjacent or non-adjacent). AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one aopo:KeyEventRelationshipAssessment node per AOP-KER pair (written since the 2026-12-05 release).",
+ "version": "1.0.0",
+ "created": "2026-12-03",
+ "modified": "2026-12-10",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/KERs"
+ ],
+ "keywords": [
+  "adjacency",
+  "key event relationship",
+  "quantitative understanding",
+  "weight of evidence"
+ ],
+ "level": "beginner",
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX aopo: <http://aopkb.org/aop_ontology#>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\n\nSELECT ?KER ?upstreamTitle ?downstreamTitle ?evidence ?quantitativeUnderstanding ?adjacency\nWHERE {\n  VALUES ?aop { <https://identifiers.org/aop/12> }\n  ?aop aopo:has_key_event_relationship_assessment ?assessment .\n  ?assessment aopo:assesses_key_event_relationship ?KER .\n  ?KER aopo:has_upstream_key_event/dc:title ?upstreamTitle ;\n       aopo:has_downstream_key_event/dc:title ?downstreamTitle .\n  OPTIONAL { ?assessment aopo:has_evidence ?evidence }\n  OPTIONAL { ?assessment aopo:has_quantitative_understanding_level ?quantitativeUnderstanding }\n  OPTIONAL { ?assessment aopo:has_adjacency ?adjacency }\n}\nORDER BY ?KER",
+ "params": [
+  {
+   "name": "aop_id",
+   "variable": "aop",
+   "label": "AOP",
+   "description": null,
+   "order": 1,
+   "kind": "iri",
+   "valueTemplate": "https://identifiers.org/aop/{value}",
+   "default": "12",
+   "optional": false,
+   "autocomplete": "aop",
+   "options": null
+  }
+ ],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "D. KERs/ker-calls-for-aop.ttl",
+ "aliases": [],
+ "commit": "d422a069fba11f615f0302e6952837e5e4fab04a"
+}
