@@ -25,4 +25,14 @@ jobs:
           python-version: '3.12'
       - run: pip install -r .snorql-tools/tools/examples/requirements.txt
       - name: Run the examples
-        run: python .snorql-tools/tools/examples/snorql_examples.py live --timeout 150
+        # Examples that fail get one more try after five minutes. The federated ones depend on
+        # endpoints such as UniProt, and a short outage there is not a broken query.
+        shell: bash
+        run: |
+          live() { python .snorql-tools/tools/examples/snorql_examples.py live --timeout 150 "$@"; }
+          if live | tee live.md; then exit 0; fi
+          failed=$(awk -F' *[|] *' '$6 ~ /^FAIL/ {print $2}' live.md)
+          [ -n "$failed" ] || exit 1
+          echo "::warning::Failed on the first try, retrying in 5 minutes:" $failed
+          sleep 300
+          live --only $failed
