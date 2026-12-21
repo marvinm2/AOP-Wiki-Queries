@@ -15,7 +15,7 @@ aopq:AOPQ019 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ019" ;
     rdfs:label "List identifier-mapped genes for AOPs"@en ;
     rdfs:comment "Returns all non-annotated genes from Key Events of AOPs, with HGNC symbols and NCBI gene identifiers. Genes are text-mined from Key Event descriptions by two detectors: an HGNC dictionary matcher (regex) and BERN2 named-entity recognition (NER). The detectedBy column says which found each gene, and the Detection method filter restricts the list, e.g. to genes confirmed by both."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -40,7 +40,9 @@ aopq:AOPQ019 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
         snorql:option [ rdf:value "both" ; rdfs:label "Both detectors" ; sh:order 4 ] ;
         snorql:option [ rdf:value "regex_only" ; rdfs:label "Dictionary only" ; sh:order 5 ] ;
         snorql:option [ rdf:value "ner_only" ; rdfs:label "BERN2 NER only" ; sh:order 6 ] ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_key_event: <http://purl.obolibrary.org/obo/AOPO_0100031>
+PREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX edam: <http://edamontology.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -52,10 +54,10 @@ WHERE {
   # Optional AOP: left blank, ?aop stays unbound and all AOPs are returned.
   VALUES ?aop { UNDEF }
   VALUES ?method { "any" }
-  ?aop a aopo:AdverseOutcomePathway ;
+  ?aop a adverse_outcome_pathway: ;
     dc:title ?aoptitle ;
-    aopo:has_key_event ?ke .
-  ?ke a aopo:KeyEvent ;
+    has_key_event: ?ke .
+  ?ke a key_event: ;
     edam:data_1025 ?object ;
     dc:title ?ketitle ;
     rdfs:label ?keid .

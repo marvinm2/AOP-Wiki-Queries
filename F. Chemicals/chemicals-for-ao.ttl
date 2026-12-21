@@ -15,7 +15,7 @@ aopq:AOPQ031 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ031" ;
     rdfs:label "List chemicals for adverse outcomes"@en ;
     rdfs:comment "Returns Adverse Outcomes with their linked AOPs and aggregated chemical names from stressor annotations."@en ;
-    schema:version "1.1.0" ;
+    schema:version "1.2.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -25,21 +25,24 @@ aopq:AOPQ031 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     snorql:alias "F. Chemicals/chemicals-for-ao.rq" ;
     prov:wasDerivedFrom <https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/F.%20Chemicals/chemicals-for-ao.rq> ;
     snorql:expect [ snorql:minResults 1 ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_adverse_outcome: <http://purl.obolibrary.org/obo/AOPO_0100007>
+PREFIX has_chemical_entity: <http://purl.obolibrary.org/obo/AOPO_0100021>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
 
 SELECT ?AO ?AOname ?AOP
   (CONCAT('"', GROUP_CONCAT(?ChemicalName; SEPARATOR='","'), '"') AS ?ChemicalNames)
 WHERE {
-  ?AO a aopo:KeyEvent ;
+  ?AO a key_event: ;
     dc:title ?AOname .
-  ?AOP a aopo:AdverseOutcomePathway ;
-    aopo:has_adverse_outcome ?AO ;
+  ?AOP a adverse_outcome_pathway: ;
+    has_adverse_outcome: ?AO ;
     nci:C54571 ?Stressor .
   ?Stressor dc:title ?StressorName .
   OPTIONAL {
-    ?Stressor aopo:has_chemical_entity ?Chemical .
+    ?Stressor has_chemical_entity: ?Chemical .
     ?Chemical dc:title ?ChemicalName .
   }
 }

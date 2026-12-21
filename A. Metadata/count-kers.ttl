@@ -15,7 +15,7 @@ aopq:AOPQ003 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ003" ;
     rdfs:label "Count Key Event Relationships"@en ;
     rdfs:comment "Returns the total number of Key Event Relationships in the dataset."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -25,9 +25,9 @@ aopq:AOPQ003 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     snorql:alias "A. Metadata/count-kers.rq" ;
     prov:wasDerivedFrom <https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/A.%20Metadata/count-kers.rq> ;
     snorql:expect [ snorql:minResults 1 ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX key_event_relationship: <http://purl.obolibrary.org/obo/AOPO_0000107>
 
 SELECT (COUNT(DISTINCT ?ker) AS ?total_KERs)
 WHERE {
-  ?ker a aopo:KeyEventRelationship .
+  ?ker a key_event_relationship: .
 }""" .

@@ -11,8 +11,8 @@
 aopq:AOPQ050 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ050" ;
     rdfs:label "Evidence calls for the KERs of an AOP"@en ;
-    rdfs:comment "Lists the Key Event Relationships of one AOP with the calls the AOP's authors gave each of them in this AOP: weight of evidence and quantitative understanding (High, Moderate, Low, Not Specified) and adjacency (adjacent or non-adjacent). AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one aopo:KeyEventRelationshipAssessment node per AOP-KER pair (written since the 2026-12-05 release)."@en ;
-    schema:version "1.0.0" ;
+    rdfs:comment "Lists the Key Event Relationships of one AOP with the calls the AOP's authors gave each of them in this AOP: weight of evidence and quantitative understanding (High, Moderate, Low, Not Specified) and adjacency (adjacent or non-adjacent). AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one key_event_relationship_assessment (AOPO:0000245) node per AOP-KER pair (written since the 2026-12-05 release)."@en ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-12-03"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -27,18 +27,24 @@ aopq:AOPQ050 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
         sh:defaultValue "12" ;
         sh:nodeKind sh:IRI ; snorql:valueTemplate "https://identifiers.org/aop/{value}" ;
         snorql:autocomplete "aop" ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX has_key_event_relationship_assessment: <http://purl.obolibrary.org/obo/AOPO_0100069>
+PREFIX assesses_key_event_relationship: <http://purl.obolibrary.org/obo/AOPO_0100078>
+PREFIX has_upstream_key_event: <http://purl.obolibrary.org/obo/AOPO_0000048>
+PREFIX has_downstream_key_event: <http://purl.obolibrary.org/obo/AOPO_0000026>
+PREFIX has_evidence: <http://purl.obolibrary.org/obo/AOPO_0100027>
+PREFIX has_quantitative_understanding_level: <http://purl.obolibrary.org/obo/AOPO_0100071>
+PREFIX has_adjacency: <http://purl.obolibrary.org/obo/AOPO_0100070>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 
 SELECT ?KER ?upstreamTitle ?downstreamTitle ?evidence ?quantitativeUnderstanding ?adjacency
 WHERE {
   VALUES ?aop { <https://identifiers.org/aop/12> }
-  ?aop aopo:has_key_event_relationship_assessment ?assessment .
-  ?assessment aopo:assesses_key_event_relationship ?KER .
-  ?KER aopo:has_upstream_key_event/dc:title ?upstreamTitle ;
-       aopo:has_downstream_key_event/dc:title ?downstreamTitle .
-  OPTIONAL { ?assessment aopo:has_evidence ?evidence }
-  OPTIONAL { ?assessment aopo:has_quantitative_understanding_level ?quantitativeUnderstanding }
-  OPTIONAL { ?assessment aopo:has_adjacency ?adjacency }
+  ?aop has_key_event_relationship_assessment: ?assessment .
+  ?assessment assesses_key_event_relationship: ?KER .
+  ?KER has_upstream_key_event:/dc:title ?upstreamTitle ;
+       has_downstream_key_event:/dc:title ?downstreamTitle .
+  OPTIONAL { ?assessment has_evidence: ?evidence }
+  OPTIONAL { ?assessment has_quantitative_understanding_level: ?quantitativeUnderstanding }
+  OPTIONAL { ?assessment has_adjacency: ?adjacency }
 }
 ORDER BY ?KER""" .

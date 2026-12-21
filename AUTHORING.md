@@ -93,11 +93,21 @@ SELECT DISTINCT ?ke ?title WHERE {
 Every creator and contributor IRI needs a name in `contributors.ttl`. Add yourself there
 in the same pull request as your first example.
 
-Write AOP Ontology terms by their ID (`AOPO:0000062`), not by name
-(`AOPO:adverse_outcome_pathway`), and put the label in a comment if it helps
-(`?aop a AOPO:0000062 . # adverse outcome pathway`). The editor accepts names, but only the
-editor: the endpoint and every other tool that reads these files see a name as an IRI that does
-not exist, and a label can change in a later ontology release while the ID stays.
+AOP Ontology terms have numeric IDs (`AOPO:0000062`). To keep queries readable, declare one
+prefix per term, named after its label with underscores, and use it with a colon at the end:
+
+```sparql
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_key_event: <http://purl.obolibrary.org/obo/AOPO_0100031>
+
+SELECT ?aop ?ke WHERE { ?aop a adverse_outcome_pathway: ; has_key_event: ?ke }
+```
+
+This is standard SPARQL, so the query works in any tool, and the ID stays the same if the label
+changes in a later ontology release. `AOPO:0000062` with the label in a comment is fine too. Don't
+write `AOPO:adverse_outcome_pathway`: the editor accepts it, but the endpoint and every other tool
+see an IRI that does not exist. Don't use the older `aopo:` names
+(`http://aopkb.org/aop_ontology#`) in new examples; they are being phased out.
 
 Inside the `"""..."""` of the query, a backslash must be doubled (`\\d` for a regex `\d`),
 and `"""` cannot appear.

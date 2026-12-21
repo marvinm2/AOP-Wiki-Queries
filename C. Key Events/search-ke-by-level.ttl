@@ -15,7 +15,7 @@ aopq:AOPQ028 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ028" ;
     rdfs:label "Search Key Events by biological level"@en ;
     rdfs:comment "Returns Key Events with their labels and biological organization levels. Choose a level or leave as All."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -36,14 +36,14 @@ aopq:AOPQ028 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
         snorql:option [ rdf:value "Organ" ; rdfs:label "Organ" ; sh:order 5 ] ;
         snorql:option [ rdf:value "Individual" ; rdfs:label "Individual" ; sh:order 6 ] ;
         snorql:option [ rdf:value "Population" ; rdfs:label "Population" ; sh:order 7 ] ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
 
 SELECT DISTINCT ?ke ?label ?bioLevel
 WHERE {
   VALUES ?level { "All" }
-  ?ke a aopo:KeyEvent ;
+  ?ke a key_event: ;
     dc:title ?label ;
     nci:C25664 ?bioLevel .
   # "All" returns every level.

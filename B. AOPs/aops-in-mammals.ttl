@@ -15,7 +15,7 @@ aopq:AOPQ012 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ012" ;
     rdfs:label "Find AOPs applicable to mammals"@en ;
     rdfs:comment "Returns every AOP that has taxonomic applicability to a mammalian taxon (Mammalia, NCBI taxon 40674) — species, sub-species and higher mammalian groups. The mammalian taxon set was resolved once from the UniProt taxonomy (rdfs:subClassOf* taxon:40674) over the taxa actually used in AOP-Wiki, then inlined as VALUES so this query is self-contained and always resolves — no live federated call. To refresh the list (e.g. after new species are curated), re-run the UniProt expansion in H. Federated/aops-for-taxon.rq. Currently matches 175 AOPs across 50 mammalian taxa."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-06-24"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -25,7 +25,7 @@ aopq:AOPQ012 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     snorql:alias "B. AOPs/aops-in-mammals.rq" ;
     prov:wasDerivedFrom <https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/B.%20AOPs/aops-in-mammals.rq> ;
     snorql:expect [ snorql:minResults 1 ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX ncbitaxon: <http://purl.bioontology.org/ontology/NCBITAXON/>
 
@@ -43,7 +43,7 @@ WHERE {
     ncbitaxon:70699  ncbitaxon:94180  ncbitaxon:230844 ncbitaxon:310402 ncbitaxon:419130 ncbitaxon:435435
     ncbitaxon:447135 ncbitaxon:452597
   }
-  ?aop a aopo:AdverseOutcomePathway ;
+  ?aop a adverse_outcome_pathway: ;
        dc:title ?aopTitle ;
        ncbitaxon:131567 ?taxon .
   ?taxon a ncbitaxon:131567 ;

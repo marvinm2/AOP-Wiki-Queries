@@ -15,7 +15,7 @@ aopq:AOPQ022 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ022" ;
     rdfs:label "List Key Events with Ensembl IDs"@en ;
     rdfs:comment "Returns Key Events and their linked Ensembl gene identifiers through gene/protein annotations."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -25,7 +25,7 @@ aopq:AOPQ022 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     snorql:alias "C. Key Events/kes-and-ensembl.rq" ;
     prov:wasDerivedFrom <https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/C.%20Key%20Events/kes-and-ensembl.rq> ;
     snorql:expect [ snorql:minResults 1 ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX edam: <http://edamontology.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -33,7 +33,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT DISTINCT ?keid ?ketitle ?id ?ensembl
 WHERE {
-  ?ke a aopo:KeyEvent ;
+  ?ke a key_event: ;
     edam:data_1025 ?object ;
     dc:title ?ketitle ;
     rdfs:label ?keid .

@@ -15,7 +15,7 @@ aopq:AOPQ042 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ042" ;
     rdfs:label "Find WikiPathways for AOP chemicals"@en ;
     rdfs:comment "Finds human WikiPathways pathways that contain stressor chemicals of an AOP, matched on ChEBI. Leave the AOP blank to list all AOPs."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -31,7 +31,7 @@ aopq:AOPQ042 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
         sh:name "AOP (blank = all)" ; sh:order 1 ;
         sh:nodeKind sh:IRI ; snorql:valueTemplate "https://identifiers.org/aop/{value}" ;
         snorql:autocomplete "aop" ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
 PREFIX cheminf: <http://semanticscience.org/resource/CHEMINF_>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dcterms: <http://purl.org/dc/terms/>
@@ -64,7 +64,7 @@ WHERE {
   # Optional AOP: left blank, ?LinkedAOPURI stays unbound and all AOPs are returned.
   VALUES ?LinkedAOPURI { UNDEF }
   ?LinkedStressor dcterms:isPartOf ?LinkedAOPURI .
-  ?LinkedAOPURI a aopo:AdverseOutcomePathway ;
+  ?LinkedAOPURI a adverse_outcome_pathway: ;
     rdfs:label ?LinkedAOP .
 }
 GROUP BY ?ChemicalName ?ChEBI ?LinkedStressor ?PathwayID ?PathwayTitle ?PathwayURI

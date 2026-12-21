@@ -15,7 +15,7 @@ aopq:AOPQ039 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ039" ;
     rdfs:label "Export AOP to AO mappings"@en ;
     rdfs:comment "Returns all Adverse Outcome Pathways and their linked Adverse Outcomes, ordered by AOP."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -25,13 +25,14 @@ aopq:AOPQ039 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     snorql:alias "G. Data Export/aop-to-ao.rq" ;
     prov:wasDerivedFrom <https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/G.%20Data%20Export/aop-to-ao.rq> ;
     snorql:expect [ snorql:minResults 1 ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_adverse_outcome: <http://purl.obolibrary.org/obo/AOPO_0100007>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 
 SELECT DISTINCT ?aop ?aopLabel ?ao ?aoLabel
 WHERE {
-  ?aop a aopo:AdverseOutcomePathway ;
-    aopo:has_adverse_outcome ?ao ;
+  ?aop a adverse_outcome_pathway: ;
+    has_adverse_outcome: ?ao ;
     dc:title ?aopLabel .
   ?ao dc:title ?aoLabel .
 }

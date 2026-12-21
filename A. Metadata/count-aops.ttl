@@ -15,7 +15,7 @@ aopq:AOPQ001 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ001" ;
     rdfs:label "Count AOPs"@en ;
     rdfs:comment "Returns the total number of Adverse Outcome Pathways in the dataset."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -25,9 +25,9 @@ aopq:AOPQ001 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     snorql:alias "A. Metadata/count-aops.rq" ;
     prov:wasDerivedFrom <https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/A.%20Metadata/count-aops.rq> ;
     snorql:expect [ snorql:minResults 1 ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
 
 SELECT (COUNT(DISTINCT ?aop) AS ?total_AOPs)
 WHERE {
-  ?aop a aopo:AdverseOutcomePathway .
+  ?aop a adverse_outcome_pathway: .
 }""" .
