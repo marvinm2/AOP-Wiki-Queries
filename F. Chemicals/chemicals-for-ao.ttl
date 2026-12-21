@@ -15,7 +15,7 @@ aopq:AOPQ031 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ031" ;
     rdfs:label "List chemicals for adverse outcomes"@en ;
     rdfs:comment "Returns Adverse Outcomes with their linked AOPs and aggregated chemical names from stressor annotations."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -33,10 +33,9 @@ SELECT ?AO ?AOname ?AOP
   (CONCAT('"', GROUP_CONCAT(?ChemicalName; SEPARATOR='","'), '"') AS ?ChemicalNames)
 WHERE {
   ?AO a aopo:KeyEvent ;
-    dc:identifier ?AOLookup ;
     dc:title ?AOname .
   ?AOP a aopo:AdverseOutcomePathway ;
-    aopo:has_adverse_outcome ?AOLookup ;
+    aopo:has_adverse_outcome ?AO ;
     nci:C54571 ?Stressor .
   ?Stressor dc:title ?StressorName .
   OPTIONAL {
