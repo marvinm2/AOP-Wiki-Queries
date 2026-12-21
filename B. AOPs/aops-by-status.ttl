@@ -13,7 +13,7 @@ aopq:AOPQ048 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ048" ;
     rdfs:label "AOPs by OECD status"@en ;
     rdfs:comment "Lists the AOPs with a given status, such as the AOPs endorsed by the OECD WPHA/WNT. The status is in nci:C25688, which holds both the OECD status and the SAAOP status of an AOP, so one AOP can have two values. Most AOPs have no status at all."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-11-17"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -29,14 +29,14 @@ aopq:AOPQ048 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
         snorql:option [ rdf:value "WPHA/WNT Endorsed" ; rdfs:label "WPHA/WNT Endorsed" ; sh:order 1 ] ;
         snorql:option [ rdf:value "Under Review" ; rdfs:label "Under Review" ; sh:order 2 ] ;
         snorql:option [ rdf:value "Under Development" ; rdfs:label "Under Development" ; sh:order 3 ] ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
 
 SELECT ?aop ?title (GROUP_CONCAT(DISTINCT ?otherStatus; separator=" | ") AS ?allStatuses)
 WHERE {
   VALUES ?status { "WPHA/WNT Endorsed" }
-  ?aop a aopo:AdverseOutcomePathway ;
+  ?aop a adverse_outcome_pathway: ;
        dc:title ?title ;
        nci:C25688 ?status ;
        nci:C25688 ?otherStatus .

@@ -15,7 +15,7 @@ aopq:AOPQ040 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ040" ;
     rdfs:label "Find AOPs applicable to a taxonomic group (e.g. mammals)"@en ;
     rdfs:comment "Expands a higher NCBI taxon (default 40674 = Mammalia) into all its descendant species via the UniProt taxonomy, then returns every AOP whose taxonomic applicability falls within that group. The taxa come from UniProt."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-06-24"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -31,7 +31,7 @@ aopq:AOPQ040 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
         sh:name "NCBI Taxon ID (40674 = Mammalia)" ; sh:order 1 ;
         sh:defaultValue "40674" ;
         sh:nodeKind sh:IRI ; snorql:valueTemplate "http://purl.uniprot.org/taxonomy/{value}" ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX ncbitaxon: <http://purl.bioontology.org/ontology/NCBITAXON/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -51,7 +51,7 @@ WHERE {
     { ?taxonGroup a up:Taxon . BIND(?taxonGroup AS ?taxon) }
     BIND(IRI(CONCAT("http://purl.bioontology.org/ontology/NCBITAXON/", STRAFTER(STR(?taxon), "taxonomy/"))) AS ?taxon2)
   }
-  ?aop a aopo:AdverseOutcomePathway ;
+  ?aop a adverse_outcome_pathway: ;
        dc:title ?aopTitle ;
        ncbitaxon:131567 ?taxon2 .
   ?taxon2 a ncbitaxon:131567 ;

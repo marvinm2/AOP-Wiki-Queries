@@ -11,8 +11,8 @@
 aopq:AOPQ053 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ053" ;
     rdfs:label "Weight-of-evidence profile of AOPs"@en ;
-    rdfs:comment "Counts, per AOP, how many of its Key Event Relationships its authors rated High, Moderate, Low or Not Specified for weight of evidence, most High-rated first. Leave the AOP field empty for all AOPs. AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one aopo:KeyEventRelationshipAssessment node per AOP-KER pair (written since the 2026-12-05 release)."@en ;
-    schema:version "1.0.0" ;
+    rdfs:comment "Counts, per AOP, how many of its Key Event Relationships its authors rated High, Moderate, Low or Not Specified for weight of evidence, most High-rated first. Leave the AOP field empty for all AOPs. AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one key_event_relationship_assessment (AOPO:0000245) node per AOP-KER pair (written since the 2026-12-05 release)."@en ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-12-03"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -26,7 +26,8 @@ aopq:AOPQ053 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
         sh:name "AOP" ; sh:order 1 ;
         sh:nodeKind sh:IRI ; snorql:valueTemplate "https://identifiers.org/aop/{value}" ;
         snorql:autocomplete "aop" ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX has_key_event_relationship_assessment: <http://purl.obolibrary.org/obo/AOPO_0100069>
+PREFIX has_evidence: <http://purl.obolibrary.org/obo/AOPO_0100027>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 
 SELECT ?aop ?title (COUNT(?assessment) AS ?kers)
@@ -36,9 +37,9 @@ SELECT ?aop ?title (COUNT(?assessment) AS ?kers)
   (SUM(IF(?evidence = "Not Specified", 1, 0)) AS ?notSpecified)
 WHERE {
   VALUES ?aop { UNDEF }
-  ?aop aopo:has_key_event_relationship_assessment ?assessment ;
+  ?aop has_key_event_relationship_assessment: ?assessment ;
        dc:title ?title .
-  ?assessment aopo:has_evidence ?evidence .
+  ?assessment has_evidence: ?evidence .
 }
 GROUP BY ?aop ?title
 ORDER BY DESC(?high) ?aop""" .

@@ -15,7 +15,7 @@ aopq:AOPQ013 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ013" ;
     rdfs:label "Get AO for a specific MIE"@en ;
     rdfs:comment "Returns the Adverse Outcome linked to a specific Molecular Initiating Event."@en ;
-    schema:version "1.1.0" ;
+    schema:version "1.2.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -31,15 +31,17 @@ aopq:AOPQ013 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
         sh:defaultValue "18" ;
         sh:nodeKind sh:IRI ; snorql:valueTemplate "https://identifiers.org/aop.events/{value}" ;
         snorql:autocomplete "keyEvent" ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_molecular_initiating_event: <http://purl.obolibrary.org/obo/AOPO_0100036>
+PREFIX has_adverse_outcome: <http://purl.obolibrary.org/obo/AOPO_0100007>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 
 SELECT ?MIEwebpage ?MolecularInitiatingEventName ?AOwebpage ?AdverseOutcomeName
 WHERE {
   VALUES ?MIEwebpage { <https://identifiers.org/aop.events/18> }
   ?MIEwebpage dc:title ?MolecularInitiatingEventName .
-  ?AOPwebpage a aopo:AdverseOutcomePathway ;
-    aopo:has_molecular_initiating_event ?MIEwebpage ;
-    aopo:has_adverse_outcome ?AOwebpage .
+  ?AOPwebpage a adverse_outcome_pathway: ;
+    has_molecular_initiating_event: ?MIEwebpage ;
+    has_adverse_outcome: ?AOwebpage .
   ?AOwebpage dc:title ?AdverseOutcomeName .
 }""" .

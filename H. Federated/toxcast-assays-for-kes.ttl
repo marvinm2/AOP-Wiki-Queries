@@ -15,7 +15,7 @@ aopq:AOPQ043 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ043" ;
     rdfs:label "Find ToxCast assays for Key Events"@en ;
     rdfs:comment "Returns Key Events with their annotated proteins and linked ToxCast assay information from the AOP-DB endpoint."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -26,7 +26,8 @@ aopq:AOPQ043 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     snorql:alias "H. Federated/toxcast-assays-for-kes.rq" ;
     prov:wasDerivedFrom <https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/H.%20Federated/toxcast-assays-for-kes.rq> ;
     snorql:expect [ snorql:minResults 1 ] ;
-    sh:select """PREFIX aopo: <http://aopkb.org/aop_ontology#>
+    sh:select """PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_key_event: <http://purl.obolibrary.org/obo/AOPO_0100031>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX edam: <http://edamontology.org/>
 PREFIX mmo: <http://purl.obolibrary.org/obo/MMO_>
@@ -42,9 +43,9 @@ WHERE {
     ?prot mmo:0000441 ?assay .
     ?assay dc:title ?assaytitle .
   }
-  ?aop a aopo:AdverseOutcomePathway ;
+  ?aop a adverse_outcome_pathway: ;
     rdfs:label ?aop_id ;
-    aopo:has_key_event ?ke .
+    has_key_event: ?ke .
   ?ke pato:0001241 ?object ;
     dc:title ?ketitle ;
     rdfs:label ?keid .
