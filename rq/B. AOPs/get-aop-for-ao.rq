@@ -1,0 +1,19 @@
+# title: Get AOPs for a specific AO
+# category: AOPs
+# description: Returns all Adverse Outcome Pathways that include a specific Adverse Outcome.
+# param: ao_id|autocomplete:keyEvent|1276|AO
+#
+# AOPQ014 version 1.1.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ014
+# Generated from B. AOPs/get-aop-for-ao.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_adverse_outcome: <http://purl.obolibrary.org/obo/AOPO_0100007>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?AOP ?AOPTitle
+WHERE {
+  VALUES ?AO { <https://identifiers.org/aop.events/{{ao_id}}> }
+  ?AOP a adverse_outcome_pathway: ;
+    dc:title ?AOPTitle ;
+    has_adverse_outcome: ?AO .
+}

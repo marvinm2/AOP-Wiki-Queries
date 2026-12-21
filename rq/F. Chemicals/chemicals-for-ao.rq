@@ -1,0 +1,30 @@
+# title: List chemicals for adverse outcomes
+# category: Chemicals
+# description: Returns Adverse Outcomes with their linked AOPs and aggregated chemical names from stressor annotations.
+#
+# AOPQ031 version 1.2.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ031
+# Generated from F. Chemicals/chemicals-for-ao.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_adverse_outcome: <http://purl.obolibrary.org/obo/AOPO_0100007>
+PREFIX has_chemical_entity: <http://purl.obolibrary.org/obo/AOPO_0100021>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
+
+SELECT ?AO ?AOname ?AOP
+  (CONCAT('"', GROUP_CONCAT(?ChemicalName; SEPARATOR='","'), '"') AS ?ChemicalNames)
+WHERE {
+  ?AO a key_event: ;
+    dc:title ?AOname .
+  ?AOP a adverse_outcome_pathway: ;
+    has_adverse_outcome: ?AO ;
+    nci:C54571 ?Stressor .
+  ?Stressor dc:title ?StressorName .
+  OPTIONAL {
+    ?Stressor has_chemical_entity: ?Chemical .
+    ?Chemical dc:title ?ChemicalName .
+  }
+}
+GROUP BY ?AO ?AOname ?AOP
+ORDER BY DESC(?AO)

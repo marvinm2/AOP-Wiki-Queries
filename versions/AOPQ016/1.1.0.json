@@ -1,0 +1,44 @@
+{
+ "id": "AOPQ016",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ016",
+ "label": "List stressors and their MIEs",
+ "description": "Returns all stressors and the Molecular Initiating Events they are linked to through AOPs.",
+ "version": "1.1.0",
+ "created": "2026-03-11",
+ "modified": "2026-12-21",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/AOPs"
+ ],
+ "keywords": [
+  "AOP"
+ ],
+ "level": null,
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [
+  "https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/B.%20AOPs/stressors-for-ao.rq"
+ ],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>\nPREFIX has_molecular_initiating_event: <http://purl.obolibrary.org/obo/AOPO_0100036>\nPREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\nPREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>\n\nSELECT DISTINCT ?stressor ?stressorLabel ?mie ?mieLabel\nWHERE {\n  ?stressor a nci:C54571 ;\n    dc:title ?stressorLabel .\n  ?aop a adverse_outcome_pathway: ;\n    nci:C54571 ?stressor ;\n    has_molecular_initiating_event: ?mie .\n  ?mie a key_event: ;\n    dc:title ?mieLabel .\n}\nORDER BY ?stressorLabel",
+ "params": [],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "B. AOPs/stressors-for-ao.ttl",
+ "aliases": [
+  "B. AOPs/stressors-for-ao.rq"
+ ],
+ "commit": "d7beb16954141ee51ece3993ce0a123050ed8f0a"
+}

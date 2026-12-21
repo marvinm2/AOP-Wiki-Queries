@@ -1,0 +1,24 @@
+# title: Weight-of-evidence profile of AOPs
+# category: AOPs
+# description: Counts, per AOP, how many of its Key Event Relationships its authors rated High, Moderate, Low or Not Specified for weight of evidence, most High-rated first. Leave the AOP field empty for all AOPs. AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one key_event_relationship_assessment (AOPO:0000245) node per AOP-KER pair (written since the 2026-12-05 release).
+#
+# AOPQ053 version 1.1.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ053
+# Generated from B. AOPs/aop-evidence-profile.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX has_key_event_relationship_assessment: <http://purl.obolibrary.org/obo/AOPO_0100069>
+PREFIX has_evidence: <http://purl.obolibrary.org/obo/AOPO_0100027>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?aop ?title (COUNT(?assessment) AS ?kers)
+  (SUM(IF(?evidence = "High", 1, 0)) AS ?high)
+  (SUM(IF(?evidence = "Moderate", 1, 0)) AS ?moderate)
+  (SUM(IF(?evidence = "Low", 1, 0)) AS ?low)
+  (SUM(IF(?evidence = "Not Specified", 1, 0)) AS ?notSpecified)
+WHERE {
+  VALUES ?aop { UNDEF }
+  ?aop has_key_event_relationship_assessment: ?assessment ;
+       dc:title ?title .
+  ?assessment has_evidence: ?evidence .
+}
+GROUP BY ?aop ?title
+ORDER BY DESC(?high) ?aop

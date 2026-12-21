@@ -1,0 +1,23 @@
+# title: List KERs in an AOP
+# category: Key Event Relationships
+# description: Returns all Key Event Relationships in a specific AOP, with the upstream and downstream Key Event titles for each.
+# param: aop_id|autocomplete:aop|12|AOP
+#
+# AOPQ029 version 1.1.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ029
+# Generated from D. KERs/list-kers-for-aop.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX has_key_event_relationship: <http://purl.obolibrary.org/obo/AOPO_0100032>
+PREFIX has_upstream_key_event: <http://purl.obolibrary.org/obo/AOPO_0000048>
+PREFIX has_downstream_key_event: <http://purl.obolibrary.org/obo/AOPO_0000026>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT ?KER ?upstreamKE ?upstreamTitle ?downstreamKE ?downstreamTitle
+WHERE {
+  VALUES ?aop { <https://identifiers.org/aop/{{aop_id}}> }
+  ?aop has_key_event_relationship: ?KER .
+  ?KER has_upstream_key_event: ?upstreamKE ;
+       has_downstream_key_event: ?downstreamKE .
+  ?upstreamKE dc:title ?upstreamTitle .
+  ?downstreamKE dc:title ?downstreamTitle .
+}
+ORDER BY ?upstreamKE

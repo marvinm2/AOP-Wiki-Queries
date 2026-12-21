@@ -1,0 +1,13 @@
+# title: Count Key Events
+# category: Metadata
+# description: Returns the total number of Key Events in the dataset.
+#
+# AOPQ004 version 1.1.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ004
+# Generated from A. Metadata/count-kes.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>
+
+SELECT (COUNT(DISTINCT ?ke) AS ?total_KEs)
+WHERE {
+  ?ke a key_event: .
+}

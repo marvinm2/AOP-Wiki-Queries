@@ -1,0 +1,24 @@
+# title: List stressors and their MIEs
+# category: AOPs
+# description: Returns all stressors and the Molecular Initiating Events they are linked to through AOPs.
+#
+# AOPQ016 version 1.1.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ016
+# Generated from B. AOPs/stressors-for-ao.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_molecular_initiating_event: <http://purl.obolibrary.org/obo/AOPO_0100036>
+PREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
+
+SELECT DISTINCT ?stressor ?stressorLabel ?mie ?mieLabel
+WHERE {
+  ?stressor a nci:C54571 ;
+    dc:title ?stressorLabel .
+  ?aop a adverse_outcome_pathway: ;
+    nci:C54571 ?stressor ;
+    has_molecular_initiating_event: ?mie .
+  ?mie a key_event: ;
+    dc:title ?mieLabel .
+}
+ORDER BY ?stressorLabel

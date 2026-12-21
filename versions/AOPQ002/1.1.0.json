@@ -1,0 +1,44 @@
+{
+ "id": "AOPQ002",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ002",
+ "label": "Count all entities",
+ "description": "Returns the total number of AOPs, Key Events, Key Event Relationships, and Stressors in the AOP-Wiki RDF.",
+ "version": "1.1.0",
+ "created": "2026-03-11",
+ "modified": "2026-12-21",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/Metadata"
+ ],
+ "keywords": [
+  "metadata"
+ ],
+ "level": null,
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [
+  "https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/A.%20Metadata/count-entities.rq"
+ ],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>\nPREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>\nPREFIX key_event_relationship: <http://purl.obolibrary.org/obo/AOPO_0000107>\nPREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>\n\nSELECT ?total_AOPs ?total_KEs ?total_KERs ?total_Stressors\nWHERE {\n  # One count per subquery: counting all four in one pattern multiplies them.\n  { SELECT (COUNT(DISTINCT ?aop) AS ?total_AOPs) WHERE { ?aop a adverse_outcome_pathway: . } }\n  { SELECT (COUNT(DISTINCT ?ke) AS ?total_KEs) WHERE { ?ke a key_event: . } }\n  { SELECT (COUNT(DISTINCT ?ker) AS ?total_KERs) WHERE { ?ker a key_event_relationship: . } }\n  { SELECT (COUNT(DISTINCT ?stressor) AS ?total_Stressors) WHERE { ?stressor a nci:C54571 . } }\n}",
+ "params": [],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "A. Metadata/count-entities.ttl",
+ "aliases": [
+  "A. Metadata/count-entities.rq"
+ ],
+ "commit": "d7beb16954141ee51ece3993ce0a123050ed8f0a"
+}

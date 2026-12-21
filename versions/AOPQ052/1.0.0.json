@@ -1,0 +1,44 @@
+{
+ "id": "AOPQ052",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ052",
+ "label": "KERs rated differently in different AOPs",
+ "description": "Finds Key Event Relationships whose weight-of-evidence call differs between the AOPs that use them, with the number of AOPs and the distinct calls for weight of evidence, quantitative understanding and adjacency. Useful for curation and for anyone who would otherwise read one call as the KER's own. AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one aopo:KeyEventRelationshipAssessment node per AOP-KER pair (written since the 2026-12-05 release).",
+ "version": "1.0.0",
+ "created": "2026-12-03",
+ "modified": "2026-12-10",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/KERs"
+ ],
+ "keywords": [
+  "adjacency",
+  "consistency",
+  "curation",
+  "quantitative understanding",
+  "weight of evidence"
+ ],
+ "level": "intermediate",
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX aopo: <http://aopkb.org/aop_ontology#>\nPREFIX dcterms: <http://purl.org/dc/terms/>\n\nSELECT ?KER (COUNT(DISTINCT ?aop) AS ?aops)\n  (GROUP_CONCAT(DISTINCT ?evidence; separator=\" | \") AS ?evidenceCalls)\n  (GROUP_CONCAT(DISTINCT ?quantitativeUnderstanding; separator=\" | \") AS ?quantitativeUnderstandingCalls)\n  (GROUP_CONCAT(DISTINCT ?adjacency; separator=\" | \") AS ?adjacencyCalls)\nWHERE {\n  ?assessment aopo:assesses_key_event_relationship ?KER ;\n              dcterms:isPartOf ?aop ;\n              aopo:has_evidence ?evidence .\n  OPTIONAL { ?assessment aopo:has_quantitative_understanding_level ?quantitativeUnderstanding }\n  OPTIONAL { ?assessment aopo:has_adjacency ?adjacency }\n}\nGROUP BY ?KER\nHAVING (COUNT(DISTINCT ?evidence) > 1)\nORDER BY DESC(?aops) ?KER",
+ "params": [],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "D. KERs/kers-rated-differently.ttl",
+ "aliases": [],
+ "commit": "d422a069fba11f615f0302e6952837e5e4fab04a"
+}

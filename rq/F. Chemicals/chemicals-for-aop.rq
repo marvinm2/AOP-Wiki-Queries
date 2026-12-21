@@ -1,0 +1,24 @@
+# title: List chemicals for AOPs
+# category: Chemicals
+# description: Returns all AOPs with their associated stressor chemicals and CAS registry numbers.
+#
+# AOPQ032 version 1.1.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ032
+# Generated from F. Chemicals/chemicals-for-aop.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_chemical_entity: <http://purl.obolibrary.org/obo/AOPO_0100021>
+PREFIX cheminf: <http://semanticscience.org/resource/CHEMINF_>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
+
+SELECT ?aop ?aoptitle ?CASID ?chemicalname
+WHERE {
+  # Optional AOP: left blank, ?aop stays unbound and all AOPs are returned.
+  VALUES ?aop { UNDEF }
+  ?aop a adverse_outcome_pathway: ;
+    nci:C54571 ?Stressor ;
+    dc:title ?aoptitle .
+  ?Stressor has_chemical_entity: ?Chemical .
+  ?Chemical cheminf:000446 ?CASID ;
+    dc:title ?chemicalname .
+}

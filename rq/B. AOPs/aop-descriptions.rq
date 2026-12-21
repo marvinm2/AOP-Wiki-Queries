@@ -1,0 +1,19 @@
+# title: Text descriptions of all AOPs
+# category: AOPs
+# description: Returns every AOP with its title, its descriptions (dc:description, joined with a comma when an AOP has more than one) and its abstract (dcterms:abstract) where there is one. One row per AOP, for instance to collect the AOP texts for text mining or a language model.
+#
+# AOPQ056 version 1.1.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ056
+# Generated from B. AOPs/aop-descriptions.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?AOP ?AOPTitle (GROUP_CONCAT(DISTINCT ?description; SEPARATOR=", ") AS ?Description) ?abstract
+WHERE {
+  ?AOP a adverse_outcome_pathway: ;
+    dc:title ?AOPTitle .
+  OPTIONAL { ?AOP dcterms:abstract ?abstract . }
+  OPTIONAL { ?AOP dc:description ?description . }
+}
+GROUP BY ?AOP ?AOPTitle ?abstract

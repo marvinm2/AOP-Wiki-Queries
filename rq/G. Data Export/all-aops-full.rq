@@ -1,0 +1,41 @@
+# title: Export all AOPs with full details
+# category: Data Export
+# description: Returns all AOPs with their status, MIEs, Adverse Outcomes, stressors, and number of Key Events.
+#
+# AOPQ034 version 1.1.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ034
+# Generated from G. Data Export/all-aops-full.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_molecular_initiating_event: <http://purl.obolibrary.org/obo/AOPO_0100036>
+PREFIX has_adverse_outcome: <http://purl.obolibrary.org/obo/AOPO_0100007>
+PREFIX has_key_event: <http://purl.obolibrary.org/obo/AOPO_0100031>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
+
+SELECT DISTINCT ?aop ?aopTitle ?status
+  (GROUP_CONCAT(DISTINCT ?mieTitle; separator=", ") AS ?MIEs)
+  (GROUP_CONCAT(DISTINCT ?aoTitle; separator=", ") AS ?AOs)
+  (GROUP_CONCAT(DISTINCT ?stressorTitle; separator=", ") AS ?Stressors)
+  (COUNT(DISTINCT ?ke) AS ?numKEs)
+WHERE {
+  ?aop a adverse_outcome_pathway: ;
+    dc:title ?aopTitle .
+  OPTIONAL { ?aop nci:C25688 ?status . }
+  OPTIONAL {
+    ?aop has_molecular_initiating_event: ?mie .
+    ?mie dc:title ?mieTitle .
+  }
+  OPTIONAL {
+    ?aop has_adverse_outcome: ?ao .
+    ?ao dc:title ?aoTitle .
+  }
+  OPTIONAL {
+    ?aop nci:C54571 ?stressor .
+    ?stressor dc:title ?stressorTitle .
+  }
+  OPTIONAL {
+    ?aop has_key_event: ?ke .
+  }
+}
+GROUP BY ?aop ?aopTitle ?status
+ORDER BY ?aopTitle

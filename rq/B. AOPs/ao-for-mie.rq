@@ -1,0 +1,20 @@
+# title: Find AOs for all MIEs
+# category: AOPs
+# description: Returns all Molecular Initiating Event to Adverse Outcome links across every AOP. For a single MIE with an autocomplete picker, use "Get AO for a specific MIE".
+#
+# AOPQ011 version 1.2.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ011
+# Generated from B. AOPs/ao-for-mie.ttl in marvinm2/AOP-Wiki-Queries at a3d176abb945; edit the .ttl file, not this one.
+
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_molecular_initiating_event: <http://purl.obolibrary.org/obo/AOPO_0100036>
+PREFIX has_adverse_outcome: <http://purl.obolibrary.org/obo/AOPO_0100007>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+
+SELECT DISTINCT ?MIE ?MolecularInitiatingEventName ?AOwebpage ?AdverseOutcomeName
+WHERE {
+  ?MIE dc:title ?MolecularInitiatingEventName .
+  ?AOPwebpage a adverse_outcome_pathway: ;
+    has_molecular_initiating_event: ?MIE ;
+    has_adverse_outcome: ?AOwebpage .
+  ?AOwebpage dc:title ?AdverseOutcomeName .
+}

@@ -1,0 +1,44 @@
+{
+ "id": "AOPQ031",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ031",
+ "label": "List chemicals for adverse outcomes",
+ "description": "Returns Adverse Outcomes with their linked AOPs and aggregated chemical names from stressor annotations.",
+ "version": "1.2.0",
+ "created": "2026-03-11",
+ "modified": "2026-12-21",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/Chemicals"
+ ],
+ "keywords": [
+  "chemical"
+ ],
+ "level": null,
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [
+  "https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/F.%20Chemicals/chemicals-for-ao.rq"
+ ],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX key_event: <http://purl.obolibrary.org/obo/AOPO_0000105>\nPREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>\nPREFIX has_adverse_outcome: <http://purl.obolibrary.org/obo/AOPO_0100007>\nPREFIX has_chemical_entity: <http://purl.obolibrary.org/obo/AOPO_0100021>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\nPREFIX nci: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>\n\nSELECT ?AO ?AOname ?AOP\n  (CONCAT('\"', GROUP_CONCAT(?ChemicalName; SEPARATOR='\",\"'), '\"') AS ?ChemicalNames)\nWHERE {\n  ?AO a key_event: ;\n    dc:title ?AOname .\n  ?AOP a adverse_outcome_pathway: ;\n    has_adverse_outcome: ?AO ;\n    nci:C54571 ?Stressor .\n  ?Stressor dc:title ?StressorName .\n  OPTIONAL {\n    ?Stressor has_chemical_entity: ?Chemical .\n    ?Chemical dc:title ?ChemicalName .\n  }\n}\nGROUP BY ?AO ?AOname ?AOP\nORDER BY DESC(?AO)",
+ "params": [],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "F. Chemicals/chemicals-for-ao.ttl",
+ "aliases": [
+  "F. Chemicals/chemicals-for-ao.rq"
+ ],
+ "commit": "d7beb16954141ee51ece3993ce0a123050ed8f0a"
+}
