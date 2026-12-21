@@ -15,7 +15,7 @@ aopq:AOPQ030 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ030" ;
     rdfs:label "Find stressors for an adverse outcome"@en ;
     rdfs:comment "Searches for Adverse Outcomes by name and returns linked AOPs, MIEs, stressors, and chemical annotations."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -40,10 +40,9 @@ SELECT ?AO ?AOname ?AOP ?MIETitle
 WHERE {
   VALUES ?ao_name { "fibrosis" }
   ?AO a aopo:KeyEvent ;
-    dc:identifier ?AOLookup ;
     dc:title ?AOname .
   ?AOP a aopo:AdverseOutcomePathway ;
-    aopo:has_adverse_outcome ?AOLookup ;
+    aopo:has_adverse_outcome ?AO ;
     aopo:has_molecular_initiating_event ?MIE ;
     nci:C54571 ?Stressor .
   ?MIE dc:title ?MIETitle .

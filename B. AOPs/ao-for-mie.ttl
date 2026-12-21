@@ -15,7 +15,7 @@ aopq:AOPQ011 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ011" ;
     rdfs:label "Find AOs for all MIEs"@en ;
     rdfs:comment "Returns all Molecular Initiating Event to Adverse Outcome links across every AOP. For a single MIE with an autocomplete picker, use \"Get AO for a specific MIE\"."@en ;
-    schema:version "1.0.0" ;
+    schema:version "1.1.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -30,10 +30,9 @@ PREFIX dc: <http://purl.org/dc/elements/1.1/>
 
 SELECT DISTINCT ?MIE ?MolecularInitiatingEventName ?AOwebpage ?AdverseOutcomeName
 WHERE {
-  ?MIE dc:identifier ?MIELookup ;
-    dc:title ?MolecularInitiatingEventName .
+  ?MIE dc:title ?MolecularInitiatingEventName .
   ?AOPwebpage a aopo:AdverseOutcomePathway ;
-    aopo:has_molecular_initiating_event ?MIELookup ;
+    aopo:has_molecular_initiating_event ?MIE ;
     aopo:has_adverse_outcome ?AOwebpage .
   ?AOwebpage dc:title ?AdverseOutcomeName .
 }""" .
