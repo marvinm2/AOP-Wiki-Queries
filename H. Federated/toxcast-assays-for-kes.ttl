@@ -14,8 +14,8 @@
 aopq:AOPQ043 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     dcterms:identifier "AOPQ043" ;
     rdfs:label "Find ToxCast assays for Key Events"@en ;
-    rdfs:comment "Returns Key Events with their annotated proteins and linked ToxCast assay information from the AOP-DB endpoint."@en ;
-    schema:version "1.1.0" ;
+    rdfs:comment "Returns Key Events with their annotated proteins and the ToxCast assays that AOP-DB links to the human gene of each protein."@en ;
+    schema:version "1.2.0" ;
     dcterms:created "2026-03-11"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-2230-0840> ;
     dcterms:license <https://www.gnu.org/licenses/gpl-3.0.html> ;
@@ -49,7 +49,11 @@ WHERE {
   ?ke pato:0001241 ?object ;
     dc:title ?ketitle ;
     rdfs:label ?keid .
+  # The Protein Ontology gives the human gene as an HGNC ID, and AOP-DB uses NCBI Gene IDs,
+  # so go from the protein to its HGNC gene (data_2298) and then to the NCBI Gene ID (data_1027).
   ?object dc:title ?objectname ;
+    skos:closeMatch ?gene .
+  ?gene a edam:data_2298 ;
     skos:exactMatch ?prot .
   ?prot a edam:data_1027 .
 }""" .
