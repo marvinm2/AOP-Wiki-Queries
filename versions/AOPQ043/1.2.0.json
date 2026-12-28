@@ -1,0 +1,46 @@
+{
+ "id": "AOPQ043",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ043",
+ "label": "Find ToxCast assays for Key Events",
+ "description": "Returns Key Events with their annotated proteins and the ToxCast assays that AOP-DB links to the human gene of each protein.",
+ "version": "1.2.0",
+ "created": "2026-03-11",
+ "modified": "2026-12-21",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/Federated"
+ ],
+ "keywords": [
+  "federated"
+ ],
+ "level": null,
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [
+  "https://aopdb.rdf.bigcat-bioinformatics.org/sparql"
+ ],
+ "references": [],
+ "derivedFrom": [
+  "https://github.com/marvinm2/AOP-Wiki-Queries/blob/8812ee8cc5216a5a07bddcdeddbf400339a76d37/H.%20Federated/toxcast-assays-for-kes.rq"
+ ],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>\nPREFIX has_key_event: <http://purl.obolibrary.org/obo/AOPO_0100031>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\nPREFIX edam: <http://edamontology.org/>\nPREFIX mmo: <http://purl.obolibrary.org/obo/MMO_>\nPREFIX pato: <http://purl.obolibrary.org/obo/PATO_>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT DISTINCT ?keid ?ketitle ?objectname ?prot ?assaytitle ?assay\nWHERE {\n  # Fetch the protein-assay links from AOP-DB once (a few hundred), then join locally.\n  # With the SERVICE call last, Virtuoso sends one request per protein and times out.\n  SERVICE <https://aopdb.rdf.bigcat-bioinformatics.org/sparql> {\n    ?prot mmo:0000441 ?assay .\n    ?assay dc:title ?assaytitle .\n  }\n  ?aop a adverse_outcome_pathway: ;\n    rdfs:label ?aop_id ;\n    has_key_event: ?ke .\n  ?ke pato:0001241 ?object ;\n    dc:title ?ketitle ;\n    rdfs:label ?keid .\n  # The Protein Ontology gives the human gene as an HGNC ID, and AOP-DB uses NCBI Gene IDs,\n  # so go from the protein to its HGNC gene (data_2298) and then to the NCBI Gene ID (data_1027).\n  ?object dc:title ?objectname ;\n    skos:closeMatch ?gene .\n  ?gene a edam:data_2298 ;\n    skos:exactMatch ?prot .\n  ?prot a edam:data_1027 .\n}",
+ "params": [],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "H. Federated/toxcast-assays-for-kes.ttl",
+ "aliases": [
+  "H. Federated/toxcast-assays-for-kes.rq"
+ ],
+ "commit": "a3d176abb945ff3ff5ff77bd09bc36db3e3d63c4"
+}

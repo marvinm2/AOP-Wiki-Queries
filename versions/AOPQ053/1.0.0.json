@@ -1,0 +1,56 @@
+{
+ "id": "AOPQ053",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ053",
+ "label": "Weight-of-evidence profile of AOPs",
+ "description": "Counts, per AOP, how many of its Key Event Relationships its authors rated High, Moderate, Low or Not Specified for weight of evidence, most High-rated first. Leave the AOP field empty for all AOPs. AOP-Wiki rates a KER per AOP, and the same KER can get a different call in another AOP, so the calls sit on one aopo:KeyEventRelationshipAssessment node per AOP-KER pair (written since the 2026-12-05 release).",
+ "version": "1.0.0",
+ "created": "2026-12-03",
+ "modified": "2026-12-10",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/AOPs"
+ ],
+ "keywords": [
+  "AOP",
+  "key event relationship",
+  "weight of evidence"
+ ],
+ "level": "intermediate",
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX aopo: <http://aopkb.org/aop_ontology#>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\n\nSELECT ?aop ?title (COUNT(?assessment) AS ?kers)\n  (SUM(IF(?evidence = \"High\", 1, 0)) AS ?high)\n  (SUM(IF(?evidence = \"Moderate\", 1, 0)) AS ?moderate)\n  (SUM(IF(?evidence = \"Low\", 1, 0)) AS ?low)\n  (SUM(IF(?evidence = \"Not Specified\", 1, 0)) AS ?notSpecified)\nWHERE {\n  VALUES ?aop { UNDEF }\n  ?aop aopo:has_key_event_relationship_assessment ?assessment ;\n       dc:title ?title .\n  ?assessment aopo:has_evidence ?evidence .\n}\nGROUP BY ?aop ?title\nORDER BY DESC(?high) ?aop",
+ "params": [
+  {
+   "name": "aop_id",
+   "variable": "aop",
+   "label": "AOP",
+   "description": null,
+   "order": 1,
+   "kind": "iri",
+   "valueTemplate": "https://identifiers.org/aop/{value}",
+   "default": "",
+   "optional": true,
+   "autocomplete": "aop",
+   "options": null
+  }
+ ],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "B. AOPs/aop-evidence-profile.ttl",
+ "aliases": [],
+ "commit": "d422a069fba11f615f0302e6952837e5e4fab04a"
+}

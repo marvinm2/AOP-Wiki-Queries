@@ -1,0 +1,44 @@
+{
+ "id": "AOPQ063",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ063",
+ "label": "AOPs per life stage",
+ "description": "Counts how many AOPs state applicability to each life stage, grouped on the life-stage term of the AOP Ontology rather than on the text AOP-Wiki stores: twelve stages, from all life stages (79 AOPs) down to prepubertal (1). Each row shows the ontology label next to the AOP-Wiki wordings that map onto it, so the grouping can be checked in the result itself. Fetal and Foetal are two spellings of one stage, as are Adult and Adults, so grouping the plain strings of aopo:LifeStageContext gives 25 distinct strings on AOPs alone and splits the 27 fetal AOPs into 7 under Fetal and 20 under Foetal. Entries typed as free text, such as Development or Birth to < 1 month, have no ontology term yet and are not counted: 253 of the 1,685 life-stage ratings in the release are text of that kind. The count covers each AOP's own applicability statement only; the Key Events of an AOP carry life-stage statements of their own, which this query does not follow. AOPQ060 explains why AOPO: and aopo: are two different namespaces and what happens if a query mixes them. Select ?aop and its dc:title instead of the counts to list the AOPs of one stage.",
+ "version": "1.0.0",
+ "created": "2026-12-11",
+ "modified": "2026-12-11",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/AOPs"
+ ],
+ "keywords": [
+  "AOP",
+  "AOP Ontology",
+  "applicability",
+  "controlled vocabulary",
+  "life stage"
+ ],
+ "level": "intermediate",
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?lifeStage ?lifeStageLabel\n       (GROUP_CONCAT(DISTINCT STR(?wording); separator=\" | \") AS ?aopWikiWording)\n       (COUNT(DISTINCT ?aop) AS ?aops)\nWHERE {\n  ?aop a AOPO:0000062 ;                 # AOPO:0000062 = adverse outcome pathway\n       AOPO:0100068 ?statement .        # AOPO:0100068 = has applicability\n  ?statement AOPO:0100077 ?lifeStage .  # AOPO:0100077 = applies to life stage\n  ?lifeStage rdfs:label ?lifeStageLabel .\n  OPTIONAL { ?lifeStage skos:altLabel ?wording }\n}\nGROUP BY ?lifeStage ?lifeStageLabel\nORDER BY DESC(?aops) ?lifeStageLabel",
+ "params": [],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "B. AOPs/aops-per-life-stage.ttl",
+ "aliases": [],
+ "commit": "a001478137f88ccc6b1d93b89788643714f7ea26"
+}

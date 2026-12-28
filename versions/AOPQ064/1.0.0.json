@@ -1,0 +1,88 @@
+{
+ "id": "AOPQ064",
+ "iri": "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ064",
+ "label": "AOPs applicable to a taxon, with the confidence of that call",
+ "description": "Lists the AOPs that are said to apply to a given taxon, keeping only the calls made with a chosen level of confidence. The applicability statement node (AOPO:0000231, written since the 2026-12-05 release) carries both sides: AOPO:0100075 points at the taxon, AOPO:0100027 at the evidence level, and the statement's own rdfs:label keeps the wording used on the wiki, so the same taxon appears as human, humans or Homo sapiens. The four evidence levels are AOPO individuals and the option list picks one by its IRI, so the match does not depend on wording; rdfs:label gives the ontology name (high evidence level) and skos:altLabel the wording AOP-Wiki shows (High). Every value of AOPO:0100075 is an NCBITaxon IRI, and the same AOPs are reachable through the flat ncbitaxon:131567 link on the AOP (AOPQ044); what the statement node adds is the confidence attached to each call. Applicability entered as free text (mammals, Vertebrates, human and other cells in culture) gets a statement with an evidence level but no AOPO:0100075 link, so no taxon query reaches it. The graph has no taxonomic hierarchy either, so a query for Mammalia does not return the AOPs for human or rat. AOPQ060 explains why AOPO: and aopo: are two different namespaces and what happens if a query mixes them.",
+ "version": "1.0.0",
+ "created": "2026-12-11",
+ "modified": "2026-12-11",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0003-2230-0840",
+   "name": "Marvin Martens"
+  }
+ ],
+ "contributors": [],
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "categories": [
+  "https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/category/AOPs"
+ ],
+ "keywords": [
+  "AOPO",
+  "applicability",
+  "species",
+  "taxon",
+  "weight of evidence"
+ ],
+ "level": "intermediate",
+ "target": "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>\nPREFIX dc: <http://purl.org/dc/elements/1.1/>\nPREFIX ncbitaxon: <http://purl.bioontology.org/ontology/NCBITAXON/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\nSELECT DISTINCT ?aop ?title ?appliesTo ?evidenceLevel\nWHERE {\n  VALUES ?taxon { ncbitaxon:9606 }\n  VALUES ?level { <http://purl.obolibrary.org/obo/AOPO_0300012> }\n  ?aop a AOPO:0000062 ;\n       dc:title ?title ;\n       AOPO:0100068 ?statement .\n  ?statement AOPO:0100075 ?taxon ;\n             rdfs:label ?appliesTo ;\n             AOPO:0100027 ?level .\n  ?level rdfs:label ?evidenceLevel .\n}\nORDER BY ?aop\nLIMIT 1000",
+ "params": [
+  {
+   "name": "taxon",
+   "variable": "taxon",
+   "label": "NCBI Taxonomy id",
+   "description": null,
+   "order": 1,
+   "kind": "iri",
+   "valueTemplate": "http://purl.bioontology.org/ontology/NCBITAXON/{value}",
+   "default": "9606",
+   "optional": false,
+   "autocomplete": null,
+   "options": null
+  },
+  {
+   "name": "evidence",
+   "variable": "level",
+   "label": "Evidence level",
+   "description": null,
+   "order": 2,
+   "kind": "iri",
+   "valueTemplate": "http://purl.obolibrary.org/obo/AOPO_{value}",
+   "default": "0300012",
+   "optional": false,
+   "autocomplete": null,
+   "options": [
+    {
+     "value": "0300012",
+     "label": "High"
+    },
+    {
+     "value": "0300017",
+     "label": "Moderate"
+    },
+    {
+     "value": "0300014",
+     "label": "Low"
+    },
+    {
+     "value": "0300020",
+     "label": "Not Specified"
+    }
+   ]
+  }
+ ],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "B. AOPs/aops-for-taxon-with-confidence.ttl",
+ "aliases": [],
+ "commit": "a001478137f88ccc6b1d93b89788643714f7ea26"
+}

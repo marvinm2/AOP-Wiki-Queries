@@ -1,0 +1,31 @@
+# title: List Key Events with annotated NCBI gene IDs
+# category: Key Events
+# description: Returns Key Events that are part of an AOP, with their annotated proteins and the NCBI Gene ID of the human gene of each protein.
+#
+# AOPQ024 version 1.2.0, https://aopwiki.rdf.bigcat-bioinformatics.org/.well-known/sparql-examples/AOPQ024
+# Generated from C. Key Events/kes-and-ncbi-annotated.ttl in marvinm2/AOP-Wiki-Queries at 9af15f11a94b; edit the .ttl file, not this one.
+
+PREFIX adverse_outcome_pathway: <http://purl.obolibrary.org/obo/AOPO_0000062>
+PREFIX has_key_event: <http://purl.obolibrary.org/obo/AOPO_0100031>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX edam: <http://edamontology.org/>
+PREFIX pato: <http://purl.obolibrary.org/obo/PATO_>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?keid ?ketitle ?objectname ?prot
+WHERE {
+  ?aop a adverse_outcome_pathway: ;
+    rdfs:label ?aop_id ;
+    has_key_event: ?ke .
+  ?ke pato:0001241 ?object ;
+    dc:title ?ketitle ;
+    rdfs:label ?keid .
+  # The Protein Ontology gives the human gene as an HGNC ID, so go from the protein
+  # to its HGNC gene (data_2298) and then to the NCBI Gene ID (data_1027).
+  ?object dc:title ?objectname ;
+    skos:closeMatch ?gene .
+  ?gene a edam:data_2298 ;
+    skos:exactMatch ?prot .
+  ?prot a edam:data_1027 .
+}
